@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { actionPath } from "../../lib/intent";
 import { useRef } from "react";
 import type { Flight } from "../../lib/backend";
 
@@ -21,6 +23,7 @@ export function FlightDetails({ flight }: { flight: Flight }) {
             </li>
           ))}
         </ul>
+        <Link href={actionPath("book-flight", flight._id)}>Book this flight</Link>
         <form method="dialog"><button autoFocus>Close</button></form>
       </dialog>
     </>

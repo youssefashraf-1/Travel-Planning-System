@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <header className="site-header">
           <Link href="/" className="wordmark" aria-label="Atlas home">ATLAS</Link>
-          <nav aria-label="Main navigation"><Link href="/flights">Flights</Link></nav>
+          <nav aria-label="Main navigation"><Link href="/flights">Flights</Link><Link href="/login">Sign in</Link><Link href="/register">Register</Link></nav>
         </header>
         <main>{children}</main>
       </body>

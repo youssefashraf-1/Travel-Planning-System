@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { accountPath, currentAccount, type Account } from "../../../lib/auth";
+import { loginPath, type AccountAction } from "../../../lib/intent";
+
+const details: Record<AccountAction, string> = {
+  "book-flight": "Flight selection saved. Passenger details and checkout will be added in the flight booking phase.",
+  "book-hotel": "Hotel selection saved. Room selection and checkout will be added in the hotel booking phase.",
+  "review-stay": "Reservation selection saved. Review eligibility and the review form will be added in the hotel phase.",
+  "write-post": "Your post action was restored. The editor will be added in the community phase.",
+};
+
+export function ResumeAction({ action, title, path, id }: {
+  action: AccountAction;
+  title: string;
+  path: string;
+  id?: string;
+}) {
+  const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    currentAccount().then(async (response) => {
+      if (!active) return;
+      if (response.status === 401) return router.replace(loginPath(path));
+      if (!response.ok) {
+        setError("This action is unavailable for your account.");
+        return;
+      }
+      const account: Account = await response.json();
+      if (!active) return;
+      const home = accountPath(account.role);
+      if (account.role !== "traveler") return router.replace(home);
+      if (account.mustChangePassword) return router.replace(`${home}?returnTo=${encodeURIComponent(path)}`);
+      setReady(true);
+    }).catch(() => { if (active) setError("The account service is unavailable. Try again."); });
+    return () => { active = false; };
+  }, [path, router]);
+
+  if (!ready) return <p className="notice" role={error ? "alert" : "status"}>{error || "Checking your account…"}</p>;
+
+  return <section className="auth-panel">
+    <h1>{title}</h1>
+    <p>{details[action]}</p>
+    {id && <p className="muted">Selection ID {id}</p>}
+    <Link href="/account/traveler">Return to traveler home</Link>
+  </section>;
+}

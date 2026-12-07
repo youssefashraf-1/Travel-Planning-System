@@ -24,4 +24,14 @@ Home shows real airport codes from NestJS. Flights currently searches one-way fo
 | Profiles, private trips, bookings, checkout and role dashboards | Dynamic server rendering with server-side session checks | Each request needs current, user-specific data. Never put it in a shared cache. |
 | Dialogs, editors, payment controls and other interactive UI | Client components inside server-rendered pages | Keep browser state and event handlers local. NestJS validates and persists consequential changes. |
 
-The browser receives rendered public data. Future private requests will need the authentication flow from Phase 15.
+The browser receives rendered public data. Private account requests use the same-origin authentication flow below.
+
+## Authentication
+
+Open `/register` to create a traveler, then sign in at `/login`. Role homes are under `/account/traveler`, `/account/admin`, `/account/airline` and `/account/hotel`. These homes show the current account and sign-out action.
+
+Next.js forwards the authentication routes under `/api/auth` and the signed-in profile route `/api/users/me` to NestJS. The browser uses same-origin requests and NestJS sets both cookies as HttpOnly, Secure and SameSite=Strict. Use `http://localhost:3001` for local browser testing and HTTPS when deployed. The frontend requests a session renewal when the access cookie expires and displays the sign-in page when NestJS rejects the session. It uses no polling, so leaving the page open does not extend the inactivity limit.
+
+The account home supports profile updates, password changes and deactivation. A temporary-password account sees the password-change form first. NestJS blocks deactivation while confirmed bookings are still upcoming.
+
+Guest actions use allowlisted local destinations. The sign-in and registration flow preserves booking and review selections and the post action. The protected handoff page restores that intent. The booking, review and post forms will attach to those destinations in their respective phases.
