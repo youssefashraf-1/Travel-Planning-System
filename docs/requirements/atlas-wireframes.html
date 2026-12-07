@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas grayscale wireframes</title>
+<style>
+*{box-sizing:border-box}body{max-width:72rem;margin:auto;padding:1rem;font:1rem/1.45 system-ui;color:#181818;background:#eee}nav,header,.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}nav{margin-bottom:1rem}section{background:white;border:1px solid #777;margin:1rem 0;padding:1rem}header{border-bottom:1px solid #999;padding-bottom:.75rem;justify-content:space-between}.grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem}.box,aside,article{border:1px solid #888;padding:.75rem;margin:.5rem 0}.placeholder{background:#ddd;padding:2rem;text-align:center}.action{display:inline-block;background:#222;color:white;padding:.55rem .85rem}.row{justify-content:space-between}a{color:inherit}label{display:block}input{max-width:100%}summary{cursor:pointer}button{padding:.55rem}.muted{color:#555}@media(max-width:640px){.grid{grid-template-columns:1fr}section{padding:.75rem}}
+</style>
+<h1>Atlas grayscale wireframes</h1>
+<nav aria-label="Wireframes"><a href="#home">Home</a><a href="#results">Flight Results</a><a href="#details">Flight Details</a><a href="#review">Booking Review</a><a href="#checkout">Checkout</a><a href="#trips">My Trips</a></nav>
+<section id="home"><header><strong>ATLAS</strong><a href="#trips">My Trips</a></header><h2>Home</h2><div class="grid"><div><h3>Search flights</h3><div class="box">London (LHR) → Naples (NAP)<br>12–18 Sep 2027 · 2 adults · Economy</div><a class="action" href="#results">Search flights</a></div><div class="placeholder">Destination photo</div></div></section>
+<section id="results"><header><a href="#home">← Edit search</a><strong>Price low to high</strong></header><h2>London → Naples</h2><p>Outbound · 12 Sep · Two adults</p><div class="grid"><div><article><strong>ITA Airways · AZ247 · Lowest price</strong><div class="row"><span>09:20 LHR</span><span>2h 40m · Nonstop</span><span>13:00 NAP</span></div><div class="row"><strong>$640 total · Round trip</strong><a class="action" href="#details">View flight</a></div></article><article>British Airways · Arrives 16:25 · $712 · Preview</article><article>Lufthansa · Arrives 13:10 · $728 · Preview</article></div><aside><strong>Filters</strong><p>Cabin class</p><p>Minimum and maximum price</p></aside></div></section>
+<section id="details"><header><a href="#results">← Results</a><strong>Flights</strong></header><h2>Flight details</h2><div class="grid"><div><article>Outbound · 12 Sep · 09:20 LHR → 13:00 NAP · AZ247</article><article>Return · 18 Sep · 14:10 NAP → 15:50 LHR</article><article>Economy · One checked bag per traveler · Times are local</article></div><aside><h3>$640 total</h3><p>Round trip · 2 adults</p><a class="action" href="#review">Review booking</a></aside></div></section>
+<section id="review"><header><a href="#details">← Flight details</a><strong>Review</strong></header><h2>Review your flight booking</h2><div class="grid"><div><article>Alex Morgan · Adult<br>Jamie Morgan · Adult</article><article>One checked bag each · No extra bags</article></div><aside><h3>$640 total</h3><p>Continuing starts the 10-minute seat hold.</p><a class="action" href="#checkout">Continue to payment</a></aside></div></section>
+<section id="checkout"><header><a href="#review">← Booking review</a><strong>Seat hold · 10 minutes (simulated)</strong></header><h2>Pay for your flight</h2><div class="grid"><div><div class="box placeholder">Stripe card form placeholder</div><details><summary>Baggage and cancellation policies</summary><p>One included checked bag per traveler. See the airline's fare terms before accepting.</p></details><p><label><input id="policy" type="checkbox"> I accept the baggage and cancellation policies.</label></p></div><aside><h3>$640 total (USD)</h3><p>12–18 Sep · 2 adults</p><button id="pay" type="button" disabled>Pay $640</button><p id="confirmation" aria-live="polite"></p></aside></div></section>
+<section id="trips"><header><strong>ATLAS</strong><a href="#home">Home</a></header><h2>My Trips</h2><div class="grid"><div><article><strong>Naples trip · Private</strong><p>12–18 September</p><p>Day 1 · Arrive in Naples</p><p>Day 2 · Explore the city</p></article><a href="#home">Find flights for this trip</a></div><aside><h3>Trip budget</h3><p>Show daily and city subtotals here.</p></aside></div></section>
+<script>
+const policy = document.querySelector("#policy");
+const pay = document.querySelector("#pay");
+policy.addEventListener("change", () => { pay.disabled = !policy.checked; });
+pay.addEventListener("click", () => {
+  if (policy.checked) document.querySelector("#confirmation").textContent = "Demo confirmation · AT-2027-0842 · $640";
+});
+</script>
+</html>

@@ -599,3 +599,19 @@ getting the same seat, and seats on the e-ticket. New end-to-end tests
 cover fare increases and decreases, expiry, refund splitting and a
 simultaneous seat race. The student reviewed the results before merging.
 ================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: GEN-14, GEN-15, GEN-16, GEN-17, FLT-02, FLT-11
+Prompt summary:
+Finish the Phase 14 environment setup, load a real NestJS API
+response in the frontend, build the shared Atlas UI, and document
+rendering decisions.
+How the output was used:
+Codex configured the server-only backend origin, implemented the
+Atlas layout and a first flight search flow, and documented the
+rendering plan. The integration was checked in the browser against
+NestJS and a locally seeded MongoDB database.
+================================================
