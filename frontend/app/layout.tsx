@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Atlas",
+  description: "Travel planning and booking",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <header className="site-header">
+          <Link href="/" className="wordmark" aria-label="Atlas home">ATLAS</Link>
+          <nav aria-label="Main navigation"><Link href="/flights">Flights</Link></nav>
+        </header>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
+}
