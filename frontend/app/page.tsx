@@ -12,7 +12,7 @@ export default async function HomePage() {
         <h1>Where are you flying?</h1>
         <p>Compare flights by route, date and local arrival time.</p>
       </section>
-      <SearchForm />
+      <SearchForm airports={airports ?? []} />
       <p><Link href={actionPath("write-post")}>Write a travel post</Link></p>
       <section className="airport-guide" aria-labelledby="airport-guide">
         <h2 id="airport-guide">Airport codes</h2>

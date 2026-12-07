@@ -13,11 +13,12 @@ const details: Record<AccountAction, string> = {
   "write-post": "Your post action was restored. The editor will be added in the community phase.",
 };
 
-export function ResumeAction({ action, title, path, id }: {
+export function ResumeAction({ action, title, path, id, returnId }: {
   action: AccountAction;
   title: string;
   path: string;
   id?: string;
+  returnId?: string;
 }) {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -47,6 +48,7 @@ export function ResumeAction({ action, title, path, id }: {
     <h1>{title}</h1>
     <p>{details[action]}</p>
     {id && <p className="muted">Selection ID {id}</p>}
+    {returnId && <p className="muted">Return flight ID {returnId}</p>}
     <Link href="/account/traveler">Return to traveler home</Link>
   </section>;
 }

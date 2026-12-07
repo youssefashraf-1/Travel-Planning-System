@@ -643,3 +643,30 @@ Codex added the account forms and safe local return destinations,
 verified two-account browser behavior and ran the existing NestJS
 account, ownership and content regression tests.
 ================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-02, FLT-11, FLT-12
+Prompt summary:
+Build the official airport selectors, one-way and round-trip search,
+passenger counts, cabin filtering and availability display.
+How the output was used:
+Codex connected the frontend search to the existing NestJS endpoints
+and verified the selection and availability flow using seeded local data.
+================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-15, FLT-17, GEN-04, GEN-06, GEN-16
+Prompt summary:
+Finish Phase 16 with inclusive fare filters, sorting, flight details,
+search feedback, and a comparison of an overnight flight in Swagger
+and on the website.
+How the output was used:
+Codex added fare and sort controls, a live detail page, retained search
+and selection state, and recorded browser and API verification.
+================================================
