@@ -11,8 +11,11 @@ export function isAccountAction(action: string): action is AccountAction {
   return Object.hasOwn(actionLabels, action);
 }
 
-export function actionPath(action: AccountAction, id?: string) {
-  return `/continue/${action}${id ? `?id=${encodeURIComponent(id)}` : ""}`;
+export function actionPath(action: AccountAction, id?: string, returnId?: string) {
+  const query = new URLSearchParams();
+  if (id) query.set("id", id);
+  if (returnId && action === "book-flight") query.set("returnId", returnId);
+  return `/continue/${action}${query.size ? `?${query}` : ""}`;
 }
 
 export function safeReturnPath(value: unknown) {
@@ -23,7 +26,10 @@ export function safeReturnPath(value: unknown) {
   if (!isAccountAction(action)) return undefined;
   const id = url.searchParams.get("id");
   if (action === "write-post") return id === null ? actionPath(action) : undefined;
-  return id && /^[a-f\d]{24}$/i.test(id) ? actionPath(action, id) : undefined;
+  if (!id || !/^[a-f\d]{24}$/i.test(id)) return undefined;
+  const returnId = url.searchParams.get("returnId");
+  if (returnId !== null && (action !== "book-flight" || !/^[a-f\d]{24}$/i.test(returnId) || returnId.toLowerCase() === id.toLowerCase())) return undefined;
+  return actionPath(action, id, returnId ?? undefined);
 }
 
 export function loginPath(returnTo?: string, expired = false) {

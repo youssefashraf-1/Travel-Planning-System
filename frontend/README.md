@@ -12,7 +12,7 @@ Open http://localhost:3001. Keep the existing `.env.local` if you already config
 
 `BACKEND_URL` is the server-only NestJS origin. It defaults to `http://127.0.0.1:3000`. MongoDB, JWT, Stripe secrets and exchange-rate credentials belong in the backend environment. Do not add them to frontend files or expose them with `NEXT_PUBLIC_`.
 
-Home shows real airport codes from NestJS. Flights currently searches one-way for one adult and shows the first page sorted by price. The search accepts three-letter airport codes and a departure date. Run the backend demo seeder for future test flights. Use `npm run build` and `npm run typecheck` to verify the frontend.
+Home shows real airport codes from NestJS. Flights searches one-way or round-trip using official airport choices and local travel dates. Set adult, child and infant counts and an optional cabin class. Filter by an inclusive fare range in EGP per adult or child for each leg. Sort by price, duration or departure time. Open a result to see current cabin fares, baggage and cancellation terms. For a round trip, choose an outbound flight before selecting a return that departs after arrival. Run the backend demo seeder for future test flights. Use `npm run build` and `npm run typecheck` to verify the frontend.
 
 ## Rendering plan
 
