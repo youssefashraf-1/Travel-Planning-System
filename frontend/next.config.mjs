@@ -8,10 +8,13 @@ const config = {
       source: `/api/auth/${action}`,
       destination: `${origin}/api/auth/${action}`,
     }));
-    return [...auth, { source: "/api/users/me", destination: `${origin}/api/users/me` }];
+    return [
+      ...auth,
+      ...["/api/users/me", "/api/flight-bookings"].map((source) => ({ source, destination: `${origin}${source}` })),
+    ];
   },
   async headers() {
-    return ["/api/auth/:action", "/api/users/me"].map((source) => ({
+    return ["/api/auth/:action", "/api/users/me", "/api/flight-bookings"].map((source) => ({
       source, headers: [{ key: "Cache-Control", value: "no-store" }],
     }));
   },

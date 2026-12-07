@@ -4,21 +4,25 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { accountPath, currentAccount, type Account } from "../../../lib/auth";
+import type { FlightDetail } from "../../../lib/backend";
+import { BookingForm } from "./booking-form";
 import { loginPath, type AccountAction } from "../../../lib/intent";
 
-const details: Record<AccountAction, string> = {
-  "book-flight": "Flight selection saved. Passenger details and checkout will be added in the flight booking phase.",
+const details: Record<Exclude<AccountAction, "book-flight">, string> = {
   "book-hotel": "Hotel selection saved. Room selection and checkout will be added in the hotel booking phase.",
   "review-stay": "Reservation selection saved. Review eligibility and the review form will be added in the hotel phase.",
   "write-post": "Your post action was restored. The editor will be added in the community phase.",
 };
 
-export function ResumeAction({ action, title, path, id, returnId }: {
+export function ResumeAction({ action, title, path, id, flights, party, cabin, tooMany }: {
   action: AccountAction;
   title: string;
   path: string;
   id?: string;
-  returnId?: string;
+  flights?: FlightDetail[];
+  party?: number[];
+  cabin?: string;
+  tooMany?: boolean;
 }) {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -44,11 +48,18 @@ export function ResumeAction({ action, title, path, id, returnId }: {
 
   if (!ready) return <p className="notice" role={error ? "alert" : "status"}>{error || "Checking your account…"}</p>;
 
+  if (action === "book-flight") {
+    if (tooMany || !flights?.[0] || flights.some((flight) => !flight.canBook)) return <>
+      <p className="notice" role="alert">{tooMany ? "Book up to nine passengers at a time." : "The selected flight is unavailable. Search again to choose another flight."}</p>
+      <Link href="/flights">Back to flight search</Link>
+    </>;
+    return <BookingForm key={path} outbound={flights[0]} inbound={flights[1]} party={party} preferredCabin={cabin} path={path} />;
+  }
+
   return <section className="auth-panel">
     <h1>{title}</h1>
     <p>{details[action]}</p>
     {id && <p className="muted">Selection ID {id}</p>}
-    {returnId && <p className="muted">Return flight ID {returnId}</p>}
     <Link href="/account/traveler">Return to traveler home</Link>
   </section>;
 }
