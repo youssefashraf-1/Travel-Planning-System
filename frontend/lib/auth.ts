@@ -30,7 +30,7 @@ function request(path: string, method: string, body?: object) {
 
 let renewal: Promise<Response> | undefined;
 
-async function withRenewal(send: () => Promise<Response>) {
+export async function withRenewal(send: () => Promise<Response>) {
   let response = await send();
   if (response.status === 401) {
     // Share an in-flight refresh because refresh tokens rotate after one use.

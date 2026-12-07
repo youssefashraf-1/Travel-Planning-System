@@ -65,3 +65,14 @@ dialog form[method="dialog"] { margin-top: 1rem; }
 .flight-cabins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .flight-cabins > li { margin-block: 0; }
 .flight-cabins h3 { margin-top: 0; }
+
+.booking-panel { max-width: 62rem; margin-inline: auto; }
+.booking-panel h1 { margin-block: .75rem; }
+.booking-form { display: grid; gap: 1rem; }
+.booking-fields { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .85rem; padding: 1rem; }
+.booking-fields legend { padding-inline: .4rem; font-weight: 700; }
+.booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.booking-fields select { width: 100%; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; padding: .45rem; font: inherit; background: white; color: var(--ink); }
+.bag-row { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin-bottom: .75rem; }
+.booking-totals { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; margin: 0; }
+.booking-totals dd { margin: 0; text-align: end; }

@@ -34,4 +34,8 @@ Next.js forwards the authentication routes under `/api/auth` and the signed-in p
 
 The account home supports profile updates, password changes and deactivation. A temporary-password account sees the password-change form first. NestJS blocks deactivation while confirmed bookings are still upcoming.
 
-Guest actions use allowlisted local destinations. The sign-in and registration flow preserves booking and review selections and the post action. The protected handoff page restores that intent. The booking, review and post forms will attach to those destinations in their respective phases.
+Guest actions use allowlisted local destinations. The sign-in and registration flow preserves booking and review selections and the post action. The protected handoff page restores that intent. The flight action opens passenger and baggage entry. The hotel, review and post forms will attach to their destinations in their respective phases.
+
+## Flight booking review
+
+Select one or both flights and continue as a traveler. Search passenger counts and preferred cabin prefill the form. Enter the passenger details and extra bag weights, then select Review booking. The authenticated NestJS quote calculates prices and seats for each leg and returns masked document numbers for display. The passenger form keeps its draft in memory while you review or edit it. Requesting a quote does not hold seats.

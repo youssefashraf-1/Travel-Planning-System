@@ -670,3 +670,16 @@ How the output was used:
 Codex added fare and sort controls, a live detail page, retained search
 and selection state, and recorded browser and API verification.
 ================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-12, FLT-19, FLT-21
+Prompt summary:
+Collect passenger details, validate types against birth dates, support
+per-passenger baggage and display the fare breakdown before checkout.
+How the output was used:
+Codex integrated the existing NestJS booking quote with the passenger
+form and verified a round trip with synthetic passenger data.
+================================================

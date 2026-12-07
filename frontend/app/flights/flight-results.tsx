@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Flight } from "../../lib/backend";
-import { actionPath } from "../../lib/intent";
+import { actionPath, flightOptionsFromSearch } from "../../lib/intent";
 import { duration, fare } from "../../lib/flight-search";
 
 export function FlightResults({ outbound, inbound, searchQuery, selectedOutbound, selectedReturn }: {
@@ -34,7 +34,7 @@ export function FlightResults({ outbound, inbound, searchQuery, selectedOutbound
       {out && back && <section className="notice" aria-label="Selected round trip">
         <h2>Selected round trip</h2>
         <p>{out.flightNumber} outbound · {back.flightNumber} return</p>
-        <Link className="booking-link" href={actionPath("book-flight", out._id, back._id)}>Continue with these flights</Link>
+        <Link className="booking-link" href={actionPath("book-flight", out._id, back._id, flightOptionsFromSearch(backQuery))}>Continue with these flights</Link>
       </section>}
     </>}
   </>;

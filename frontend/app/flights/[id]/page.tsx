@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackendHttpError, getBackend, type Airport, type FlightDetail } from "../../../lib/backend";
 import { cabinOptions, duration, fare, searchDefaults } from "../../../lib/flight-search";
-import { actionPath } from "../../../lib/intent";
+import { actionPath, flightOptionsFromSearch } from "../../../lib/intent";
 
 function backToSearch(back?: string) {
   if (typeof back !== "string" || back.length > 1000 || !back.startsWith("/flights?")) return "/flights";
@@ -73,7 +73,7 @@ export default async function FlightDetailsPage({ params, searchParams }: {
     </section>
     {flight.canBook && (selecting === "round-trip"
       ? <Link className="booking-link" href={backHref}>Return to select flights</Link>
-      : <Link className="booking-link" href={actionPath("book-flight", flight._id)}>Book this flight</Link>)}
+      : <Link className="booking-link" href={actionPath("book-flight", flight._id, undefined, flightOptionsFromSearch(new URLSearchParams(backHref.split("?")[1])))}>Book this flight</Link>)}
   </>;
 }
 
