@@ -7,7 +7,7 @@ import { errorMessages, withRenewal } from "../../../lib/auth";
 import type { FlightDetail } from "../../../lib/backend";
 import {
   baggageLimit, cabinFor, cabinLabel, legLabel, maxPassengers, passengerTypeOn,
-  type BookingQuote, type Leg, type Passenger, type PassengerType,
+  type BookingQuote, type FlightHold, type Leg, type Passenger, type PassengerType,
 } from "../../../lib/flight-booking";
 import { fare, isCalendarDate, passengerError } from "../../../lib/flight-search";
 import { loginPath } from "../../../lib/intent";
@@ -43,7 +43,10 @@ export function BookingForm({ outbound, inbound, party = [1, 0, 0], preferredCab
   const [inCabin, setInCabin] = useState(() => inbound ? initialCabin(inbound, preferredCabin) : "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [quote, setQuote] = useState<BookingQuote>();
+  const [review, setReview] = useState<{ quote: BookingQuote; request: string }>();
+  const [holding, setHolding] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const holdRequest = useRef(false);
   const legs: { leg: Leg; flight: FlightDetail; cabin: string }[] = [
     { leg: "outbound", flight: outbound, cabin: outCabin },
     ...(inbound ? [{ leg: "return" as const, flight: inbound, cabin: inCabin }] : []),
@@ -113,7 +116,7 @@ export function BookingForm({ outbound, inbound, party = [1, 0, 0], preferredCab
         setError((await errorMessages(response)).join(" ") || "We could not price these flights. Try again.");
         return;
       }
-      setQuote(await response.json());
+      setReview({ quote: await response.json(), request: body });
     } catch {
       setError("Booking review is unavailable. Try again.");
     } finally {
@@ -121,7 +124,41 @@ export function BookingForm({ outbound, inbound, party = [1, 0, 0], preferredCab
     }
   }
 
-  if (quote) return <BookingReview quote={quote} edit={() => setQuote(undefined)} />;
+  async function holdSeats() {
+    if (!review || holdRequest.current) return;
+    holdRequest.current = true;
+    setHolding(true);
+    setReviewError("");
+    try {
+      const response = await withRenewal(() => fetch("/api/flight-bookings/hold", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: review.request,
+        credentials: "same-origin", cache: "no-store",
+      }));
+      if (response.status === 401) {
+        router.replace(loginPath(path, true));
+        return;
+      }
+      if (!response.ok) {
+        const message = (await errorMessages(response)).join(" ");
+        if (response.status === 409 || response.status === 404) {
+          setReviewError(`${message || "The selected flight is no longer available."} Search again for another flight or edit the cabin and request a new quote.`);
+        } else {
+          setReviewError(message || "We could not confirm a seat hold. Check your bookings before trying again.");
+        }
+        if (response.status < 500) holdRequest.current = false;
+        return;
+      }
+      const held: FlightHold = await response.json();
+      router.replace(`/flight-bookings/${encodeURIComponent(held.id)}`);
+    } catch {
+      setReviewError("We could not confirm the result of your request. Check your bookings before trying again.");
+    } finally {
+      setHolding(false);
+    }
+  }
+
+  if (review) return <BookingReview quote={review.quote} edit={() => { setReview(undefined); setReviewError(""); }}
+    hold={holdSeats} holding={holding} holdUnavailable={holdRequest.current} error={reviewError} />;
 
   return <section className="booking-panel">
     <Link href="/flights">← Back to flight search</Link>

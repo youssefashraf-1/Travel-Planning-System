@@ -48,6 +48,12 @@ export type BookingQuote = {
   currency: string;
 };
 
+export type FlightHold = BookingQuote & {
+  id: string;
+  status: "pending_payment" | "expired" | "confirmed" | "completed" | "cancelled";
+  holdExpiresAt: string;
+};
+
 export const legLabel: Record<Leg, string> = { outbound: "Outbound", return: "Return" };
 
 export function cabinLabel(cabin: string) {

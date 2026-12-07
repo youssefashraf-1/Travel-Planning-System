@@ -683,3 +683,17 @@ How the output was used:
 Codex integrated the existing NestJS booking quote with the passenger
 form and verified a round trip with synthetic passenger data.
 ================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-22, FLT-12, ACC-11
+Prompt summary:
+Request the ten-minute inventory hold at checkout, show its expiry,
+test the last seat from two browser sessions, and verify seat release.
+How the output was used:
+Codex connected the review to the NestJS hold and status endpoints
+and ran a two-traveler race and controlled expiry on a disposable
+local MongoDB replica set.
+================================================
