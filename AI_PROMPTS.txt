@@ -615,3 +615,31 @@ Atlas layout and a first flight search flow, and documented the
 rendering plan. The integration was checked in the browser against
 NestJS and a locally seeded MongoDB database.
 ================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: ACC-01, ACC-04, ACC-05, ACC-06, ACC-19, GEN-02
+Prompt summary:
+Build registration, validation, login, role landing pages and session
+handling, and verify account suspension and lockout behavior.
+How the output was used:
+Codex implemented same-origin authentication with the existing NestJS
+cookies, built account screens, and verified the browser and API behavior
+using disposable accounts and local MongoDB.
+================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: ACC-07a, ACC-08, ACC-09, ACC-10, ACC-11, ACC-12, GEN-03
+Prompt summary:
+Finish profile editing, forced password changes, account deactivation,
+guest return after login and the two-traveler access checks.
+How the output was used:
+Codex added the account forms and safe local return destinations,
+verified two-account browser behavior and ran the existing NestJS
+account, ownership and content regression tests.
+================================================

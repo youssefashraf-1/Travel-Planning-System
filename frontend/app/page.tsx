@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { actionPath } from "../lib/intent";
 import { listAirports } from "../lib/backend";
 import { SearchForm } from "./flights/search-form";
 
@@ -11,6 +13,7 @@ export default async function HomePage() {
         <p>Compare flights by route, date and local arrival time.</p>
       </section>
       <SearchForm />
+      <p><Link href={actionPath("write-post")}>Write a travel post</Link></p>
       <section className="airport-guide" aria-labelledby="airport-guide">
         <h2 id="airport-guide">Airport codes</h2>
         {airports === null ? (
