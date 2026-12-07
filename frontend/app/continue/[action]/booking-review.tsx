@@ -1,8 +1,16 @@
+import Link from "next/link";
 import type { BookingQuote } from "../../../lib/flight-booking";
 import { cabinLabel, legLabel } from "../../../lib/flight-booking";
 import { duration } from "../../../lib/flight-search";
 
-export function BookingReview({ quote, edit }: { quote: BookingQuote; edit: () => void }) {
+export function BookingReview({ quote, edit, hold, holding, holdUnavailable, error }: {
+  quote: BookingQuote;
+  edit: () => void;
+  hold: () => void;
+  holding: boolean;
+  holdUnavailable: boolean;
+  error: string;
+}) {
   const currency = new Intl.NumberFormat("en", { style: "currency", currency: quote.currency });
   const money = (minor: number) => currency.format(minor / 100);
 
@@ -37,6 +45,12 @@ export function BookingReview({ quote, edit }: { quote: BookingQuote; edit: () =
         <dt><strong>Total</strong></dt><dd><strong>{money(quote.totalMinorUnits)}</strong></dd>
       </dl>
     </section>
-    <button type="button" onClick={edit}>Edit passengers and baggage</button>
+    {error && <p className="notice" role="alert">{error}</p>}
+    <div className="account-actions">
+      <button type="button" onClick={edit} disabled={holding || holdUnavailable}>Edit passengers and baggage</button>
+      <button type="button" onClick={hold} disabled={holding || holdUnavailable}>{holding ? "Holding seats…" : "Continue to payment"}</button>
+    </div>
+    <p>Continuing requests a 10-minute seat hold. Prices and availability are checked again.</p>
+    {error && <Link href="/flights">Back to flight search</Link>}
   </section>;
 }

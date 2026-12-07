@@ -28,7 +28,9 @@ export function actionPath(action: AccountAction, id?: string, returnId?: string
 }
 
 export function safeReturnPath(value: unknown) {
-  if (typeof value !== "string" || !value.startsWith("/continue/") || value.length > 220) return undefined;
+  if (typeof value !== "string" || value.length > 220) return undefined;
+  if (/^\/flight-bookings\/[a-f\d]{24}$/i.test(value)) return value;
+  if (!value.startsWith("/continue/")) return undefined;
   const url = new URL(value, "https://atlas.invalid");
   if (url.origin !== "https://atlas.invalid" || url.hash) return undefined;
   const action = url.pathname.slice("/continue/".length);

@@ -10,11 +10,11 @@ const config = {
     }));
     return [
       ...auth,
-      ...["/api/users/me", "/api/flight-bookings"].map((source) => ({ source, destination: `${origin}${source}` })),
+      ...["/api/users/me", "/api/flight-bookings", "/api/flight-bookings/hold", "/api/flight-bookings/:id([a-fA-F0-9]{24})"].map((source) => ({ source, destination: `${origin}${source}` })),
     ];
   },
   async headers() {
-    return ["/api/auth/:action", "/api/users/me", "/api/flight-bookings"].map((source) => ({
+    return ["/api/auth/:action", "/api/users/me", "/api/flight-bookings", "/api/flight-bookings/hold", "/api/flight-bookings/:id([a-fA-F0-9]{24})"].map((source) => ({
       source, headers: [{ key: "Cache-Control", value: "no-store" }],
     }));
   },
