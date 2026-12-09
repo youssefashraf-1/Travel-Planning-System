@@ -39,6 +39,7 @@ export function actionPath(action: AccountAction, id?: string, returnId?: string
 export function safeReturnPath(value: unknown) {
   if (typeof value !== "string" || value.length > 220) return undefined;
   if (/^\/(flight|hotel)-bookings\/[a-f\d]{24}$/i.test(value)) return value;
+  if (/^\/(trips|explore)\/[a-f\d]{24}$/i.test(value) || value === "/trips") return value;
   if (/^\/bookings\/(flights|hotels)(\?group=(upcoming|past|cancelled)(&page=\d{1,4})?)?$/.test(value)) return value;
   if (!value.startsWith("/continue/")) return undefined;
   const url = new URL(value, "https://atlas.invalid");

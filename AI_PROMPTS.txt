@@ -739,3 +739,21 @@ hold that held neither room, a Stripe sandbox payment, cancellation and
 the review life cycle in the browser against a disposable database. The
 student reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-09
+Student: MohamedShabrawy16003169
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ITN-01 to ITN-26 (Milestone 2, Phase 20)
+Prompt summary:
+Start and finish Phase 20 of the frontend: itineraries, budgeting,
+sharing, cloning and trip-based hotel and flight searches.
+How the output was used:
+Claude built My Trips, the trip planner (days, city groups, reordering,
+activities with images, daily budgets, intercity transport and converted
+totals), public search, the read-only public trip page and cloning, and
+the hotel and flight search links. It tested the flow with two travelers
+in the browser against a disposable database, including making the
+original private after cloning. The student reviewed the results and the
+proposed editor layout.
+================================================

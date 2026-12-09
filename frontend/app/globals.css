@@ -145,3 +145,37 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: .5rem; pad
   .room-table td { border: 0; padding: .15rem .5rem; }
   .room-table td::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+
+/* Phase 20: trips */
+.country-picker { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.trip-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
+.trip-layout aside { position: sticky; top: 1rem; }
+.city-group { margin-block: 1.25rem; }
+.group-title { border-bottom: 2px solid var(--ink); padding-bottom: .25rem; }
+.day-card { background: white; border: 1px solid var(--line); border-radius: .85rem; padding: 1rem; margin-block: .75rem; }
+.day-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.day-header h3 { margin: 0; }
+.day-card h4 { margin: .75rem 0 .25rem; }
+.day-notes { background: var(--surface); border-radius: .5rem; padding: .5rem .75rem; }
+.plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.activity { border-left: 3px solid var(--line); padding-left: .75rem; }
+.activity p { margin: .15rem 0; }
+.activity-images { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .4rem; }
+.activity-images figure { margin: 0; display: grid; gap: .2rem; justify-items: start; }
+.activity-images img { width: 8rem; height: 6rem; object-fit: cover; border-radius: .5rem; }
+.inline-actions { display: inline-flex; flex-wrap: wrap; gap: .25rem .9rem; margin-inline-start: .5rem; align-items: center; }
+.link-button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.danger-link { color: #9b2530; }
+.file-label { cursor: pointer; }
+.add-form { margin-top: .5rem; padding-top: .75rem; border-top: 1px dashed var(--line); }
+.wide { grid-column: 1 / -1; }
+.inline-field { display: flex; gap: .5rem; align-items: center; }
+.inline-field select { width: auto; min-height: 2.5rem; border: 1px solid var(--line); border-radius: .5rem; padding: .3rem .5rem; font: inherit; background: white; }
+.inline-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.budget-total { font-size: 1.8rem; font-weight: 800; margin: .25rem 0; }
+.route li { padding-block: .2rem; }
+.auth-field select { min-height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; padding: .45rem; font: inherit; background: white; color: var(--ink); }
+@media (max-width: 900px) {
+  .trip-layout { grid-template-columns: 1fr; }
+  .trip-layout aside { position: static; order: -1; }
+}
