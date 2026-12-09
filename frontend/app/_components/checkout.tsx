@@ -73,7 +73,8 @@ function CardForm({ payment, onOutcome }: { payment: Payment; onOutcome: (outcom
   }
 
   return <form className="card-form" onSubmit={pay} aria-busy={busy}>
-    <PaymentElement onReady={() => setReady(true)} />
+    {/* Card only: no Link sign-up, which would ask travelers for extra personal data. */}
+    <PaymentElement onReady={() => setReady(true)} options={{ layout: "tabs", wallets: { link: "never", applePay: "never", googlePay: "never" } }} />
     {error && <p className="field-error" role="alert">{error}{declined && " Try again with another card."}</p>}
     <button type="submit" disabled={!stripe || !ready || busy}>
       {busy ? "Processing payment…" : declined ? `Try again · ${money(payment.amountMinorUnits, payment.currency)}` : `Pay ${money(payment.amountMinorUnits, payment.currency)}`}

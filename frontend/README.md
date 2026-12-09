@@ -39,3 +39,19 @@ Guest actions use allowlisted local destinations. The sign-in and registration f
 ## Flight booking review
 
 Select one or both flights and continue as a traveler. Search passenger counts and preferred cabin prefill the form. Enter the passenger details and extra bag weights, then select Review booking. The authenticated NestJS quote calculates prices and seats for each leg and returns masked document numbers for display. The passenger form keeps its draft in memory while you review or edit it. Requesting a quote does not hold seats. Continue to payment creates one ten-minute hold for all selected flight legs. The private booking URL shows the server deadline and current status after refresh. An expired or unavailable cabin requires a fresh search. Use a MongoDB replica set for transactional holds and a verified traveler account.
+
+## Checkout and payments (Phase 18)
+
+Add the Stripe **publishable** test key of the team sandbox to `.env.local` as `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (Dashboard → Developers → API keys). The secret key and webhook secret stay in the backend `.env`. Restart `npm run dev` after changing it.
+
+A held booking at `/flight-bookings/<id>` is also its checkout: review the policies, accept them, then pay with Stripe Elements. NestJS sets the amount (EGP) and confirms the booking only after Stripe confirms the PaymentIntent, by webhook or by its own check. A refresh or double click resumes the same payment. Test cards: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined; any future expiry and any CVC.
+
+For webhooks, run the Stripe CLI signed in to the same sandbox:
+
+```sh
+stripe listen --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,payment_intent.processing,refund.created,refund.updated,refund.failed --forward-to localhost:3000/api/payments/webhook
+```
+
+Put the `whsec_…` secret it prints in the backend `.env` as `STRIPE_WEBHOOK_SECRET` and restart NestJS. After payment the same page shows the reference, notification and e-ticket, the booking details, cancellation with a refund preview and the refund status. `/bookings/flights` lists bookings as Upcoming, Past and Cancelled.
+
+The checkout component (`app/_components/checkout.tsx`) takes `type="hotel"` for hotel reservations.
