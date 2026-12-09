@@ -68,3 +68,12 @@ export async function listAirports() {
   );
   return [first, ...remaining].flatMap((page) => page.items);
 }
+
+/** GEN-07: official countries and cities for location pickers. */
+export async function listPlaces() {
+  const [countries, cities] = await Promise.all([
+    getBackend<import("./hotels").Country[]>("/api/countries"),
+    getBackend<import("./hotels").City[]>("/api/cities"),
+  ]);
+  return { countries, cities };
+}

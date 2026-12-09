@@ -20,6 +20,12 @@ const privateRoutes = [
   `/api/payments/${id}`,
   `/api/payments/${id}/retry`,
   `/api/refunds/${id}`,
+  // Phase 19: hotel reservations and reviews.
+  "/api/hotel-bookings",
+  `/api/hotel-bookings/${id}`,
+  `/api/hotel-bookings/${id}/cancel`,
+  `/api/hotel-bookings/${id}/review`,
+  `/api/reviews/${id}`,
   "/api/notifications",
   "/api/notifications/unread-count",
   "/api/notifications/read-all",
@@ -34,7 +40,12 @@ const config = {
       source: `/api/auth/${action}`,
       destination: `${origin}/api/auth/${action}`,
     }));
-    return [...auth, ...privateRoutes.map((source) => ({
+    // Public reads the browser makes directly (paged reviews) and uploaded photos.
+    const publicRoutes = [`/api/hotels/${id}/reviews`, "/uploads/:path*"].map((source) => ({
+      source,
+      destination: `${origin}${source.replace(/\([^)]*\)/g, "")}`,
+    }));
+    return [...auth, ...publicRoutes, ...privateRoutes.map((source) => ({
       source,
       // Parameter patterns belong to the source only.
       destination: `${origin}${source.replace(/\([^)]*\)/g, "")}`,

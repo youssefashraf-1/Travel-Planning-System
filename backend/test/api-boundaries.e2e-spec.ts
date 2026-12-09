@@ -20,6 +20,11 @@ import { User, UserRole } from '../src/users/schemas/user.schema';
 const PUBLIC = new Set([
   'get /',
   'get /api/airports',
+  // Official reference records (GEN-07).
+  'get /api/countries',
+  'get /api/cities',
+  'get /api/currencies',
+  'get /api/attractions',
   'get /api/airlines/{id}',
   'get /api/flights/search',
   'get /api/flights/{id}',

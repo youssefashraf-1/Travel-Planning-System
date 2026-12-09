@@ -175,7 +175,7 @@ export function Checkout({ type, bookingId, onDone }: {
       : <div className="notice">
         <label className="consent">
           <input type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
-          I have read and accept the baggage and cancellation policies above.
+          I have read and accept the {type === "flight" ? "baggage and cancellation" : "check-in, check-out and cancellation"} policies above.
         </label>
         <button type="button" onClick={accept} disabled={!agreed || accepting}>{accepting ? "Saving…" : "Accept policies"}</button>
       </div>}

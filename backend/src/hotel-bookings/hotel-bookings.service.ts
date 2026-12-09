@@ -1,3 +1,4 @@
+import { Review } from '../reviews/schemas/review.schema';
 import { formatMoney } from '../common/format-money';
 import {
   BadRequestException,
@@ -81,6 +82,7 @@ export class HotelBookingsService {
     @InjectModel(City.name) private readonly cities: Model<City>,
     @InjectModel(Payment.name) private readonly payments: Model<Payment>,
     @InjectModel(Refund.name) private readonly refunds: Model<Refund>,
+    @InjectModel(Review.name) private readonly reviews: Model<Review>,
     @InjectModel(Notification.name)
     private readonly notifications: Model<Notification>,
     private readonly roomsService: RoomsService,
@@ -303,8 +305,21 @@ export class HotelBookingsService {
     if (!booking) throw new NotFoundException(NOT_FOUND);
     assertOwnedBy(user, booking.userId, NOT_FOUND);
     const present = await this.presenter([booking], now);
+    const review = await this.reviews
+      .findOne({ bookingId: booking._id })
+      .lean()
+      .exec();
     return Object.assign(present(booking), {
       refund: await this.refundFor(booking._id),
+      // HTL-23: the traveler's own review, so it can be edited or deleted.
+      myReview: review
+        ? {
+            id: review._id.toString(),
+            rating: review.rating,
+            body: review.body,
+            hidden: !!review.hiddenAt,
+          }
+        : undefined,
     });
   }
 

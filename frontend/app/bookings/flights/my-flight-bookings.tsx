@@ -7,6 +7,7 @@ import { apiRequest, errorMessages } from "../../../lib/auth";
 import { legLabel, statusLabel, type BookingGroup, type FlightBookingList } from "../../../lib/flight-booking";
 import { loginPath } from "../../../lib/intent";
 import { money } from "../../../lib/money";
+import { BookingKindTabs } from "../kind-tabs";
 
 const tabs: [BookingGroup, string][] = [["upcoming", "Upcoming"], ["past", "Past"], ["cancelled", "Cancelled"]];
 const empty: Record<BookingGroup, string> = {
@@ -42,6 +43,7 @@ export function MyFlightBookings({ group, page }: { group: BookingGroup; page: n
 
   return <section className="booking-panel">
     <h1>My flight bookings</h1>
+    <BookingKindTabs current="flights" />
     <nav className="tabs" aria-label="Booking groups">
       {tabs.map(([value, label]) => <Link key={value} href={href(value)} aria-current={value === group ? "page" : undefined}>{label}</Link>)}
     </nav>

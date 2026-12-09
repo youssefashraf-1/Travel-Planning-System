@@ -55,3 +55,7 @@ stripe listen --events payment_intent.succeeded,payment_intent.payment_failed,pa
 Put the `whsec_…` secret it prints in the backend `.env` as `STRIPE_WEBHOOK_SECRET` and restart NestJS. After payment the same page shows the reference, notification and e-ticket, the booking details, cancellation with a refund preview and the refund status. `/bookings/flights` lists bookings as Upcoming, Past and Cancelled.
 
 The checkout component (`app/_components/checkout.tsx`) takes `type="hotel"` for hotel reservations.
+
+## Hotels (Phase 19)
+
+`/hotels` searches by official city or country (from `/api/countries` and `/api/cities`), dates in the hotel's calendar, guests and rooms (default 1), with nightly price, minimum rating and sort. `/hotels/<id>` shows the profile, policies, rating, reviews and, with dates, the rooms free for the whole stay. Choosing rooms opens `/continue/book-hotel`, which survives sign-in. Travelers pick rooms, adults and children per room; all rooms are held together for 10 minutes or none are. `/hotel-bookings/<id>` reuses the checkout, then shows the reservation, cancellation and refund, and after check-out the review form (rate 1–5, optional text up to 1,000 characters, edit or delete). `/bookings/hotels` lists reservations as Upcoming, Past and Cancelled.

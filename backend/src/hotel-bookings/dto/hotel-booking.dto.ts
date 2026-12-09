@@ -142,6 +142,15 @@ export class BookingRefundDto {
   status: 'pending' | 'refunded' | 'failed';
 }
 
+/** HTL-23: the traveler's own review of this reservation. */
+export class MyBookingReviewDto {
+  @ApiProperty() id: string;
+  @ApiProperty({ example: 5 }) rating: number;
+  @ApiPropertyOptional({ example: 'Lovely staff.' }) body?: string;
+  @ApiProperty({ description: 'Hidden by an administrator.' })
+  hidden: boolean;
+}
+
 export class HotelBookingDto {
   @ApiProperty() id: string;
   @ApiPropertyOptional({
@@ -186,6 +195,12 @@ export class HotelBookingDto {
     description: 'PAY-03: present once a cancellation created a refund.',
   })
   refund?: BookingRefundDto;
+  @ApiPropertyOptional({
+    type: MyBookingReviewDto,
+    description:
+      'HTL-23: in the details only, your review of this stay if you wrote one.',
+  })
+  myReview?: MyBookingReviewDto;
   @ApiProperty({ type: String, format: 'date-time' }) createdAt: Date;
 }
 
