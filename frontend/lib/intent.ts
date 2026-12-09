@@ -42,6 +42,7 @@ export function safeReturnPath(value: unknown) {
   if (/^\/(trips|explore)\/[a-f\d]{24}$/i.test(value) || value === "/trips") return value;
   if (/^\/(community\/posts|community\/edit|authors|hotels)\/[a-f\d]{24}$/i.test(value)) return value;
   if (value === "/community/new" || value === "/community/mine") return value;
+  if (value === "/manage/airline" || value === "/manage/hotel" || /^\/manage\/airline\/flights\/[a-f\d]{24}$/i.test(value)) return value;
   if (/^\/bookings\/(flights|hotels)(\?group=(upcoming|past|cancelled)(&page=\d{1,4})?)?$/.test(value)) return value;
   if (!value.startsWith("/continue/")) return undefined;
   const url = new URL(value, "https://atlas.invalid");

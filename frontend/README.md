@@ -67,3 +67,7 @@ The checkout component (`app/_components/checkout.tsx`) takes `type="hotel"` for
 ## Community (Phase 21)
 
 `/community` is the public feed (newest first) with keyword search (title, tag or author; most liked and discussed first) and tag filters. `/community/posts/<id>` shows a published post with likes, chronological comments and report buttons. `/community/new` and `/community/edit/<id>` write posts (Draft or Published, up to five tags of 30 characters, up to five images after the first save); `/community/mine` lists the author's posts including drafts. `/authors/<id>` shows an author's published posts and public trips. Reports can be sent once per post, comment, hotel review or public trip.
+
+## Moderator dashboards (Phase 22)
+
+Airline and hotel moderators open their dashboard from their account home. `/manage/airline` edits the airline profile, logo, extra-baggage pricing and cancellation tiers, lists flights by status and creates flights with official airports and local times. `/manage/airline/flights/<id>` edits the schedule (airports lock once seats are booked), cabins and capacity (never below booked or held seats), lists bookings with passenger names, exports the passenger CSV and cancels the flight. `/manage/hotel` has tabs for the profile, photos and policies; rooms with bookable and blocked date ranges, deactivation and deletion; the room calendar by date; and reservations. NestJS checks every request against the moderator's assigned provider.
