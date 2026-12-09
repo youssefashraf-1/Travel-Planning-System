@@ -120,6 +120,18 @@ export class BlogCommunityController {
     return this.community.remove(user, id);
   }
 
+  @Get('posts/:id/like')
+  @UseGuards(JwtAuthGuard)
+  @ApiCookieAuth()
+  @ApiOperation({
+    summary: 'Whether I like a published post (BLG-06)',
+    description: 'Lets the page show the like button in the right state.',
+  })
+  @ApiOkResponse({ type: BlogLikeDto })
+  likeStatus(@CurrentUser() user: UserDocument, @Param('id') id: string) {
+    return this.community.likeStatus(user, id);
+  }
+
   @Post('posts/:id/like')
   @UseGuards(JwtAuthGuard)
   @ApiCookieAuth()

@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { ratingText, type Review, type ReviewList } from "../../../lib/hotels";
+import { ReportButton } from "../../_components/report-button";
 
-function ReviewItem({ review }: { review: Review }) {
+function ReviewItem({ review, hotelId }: { review: Review; hotelId: string }) {
   return <li className="review">
     <p><strong aria-label={`${review.rating} out of 5`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</strong> · {review.authorName} · <time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleDateString()}</time></p>
     {review.body && <p>{review.body}</p>}
     {review.reply && <blockquote className="review-reply"><strong>Hotel reply:</strong> {review.reply.body}</blockquote>}
+    <ReportButton type="review" id={review.id} returnTo={`/hotels/${hotelId}`} />
   </li>;
 }
 
@@ -36,7 +38,7 @@ export function HotelReviews({ hotelId, initial }: { hotelId: string; initial: P
     <h2 id="reviews-title">Reviews</h2>
     <p>{ratingText(list.averageRating, list.ratingCount)}</p>
     {list.items.length === 0 && <p className="muted">No reviews yet. Guests can review after a completed stay.</p>}
-    <ul className="review-list">{list.items.map((review) => <ReviewItem key={review.id} review={review} />)}</ul>
+    <ul className="review-list">{list.items.map((review) => <ReviewItem key={review.id} review={review} hotelId={hotelId} />)}</ul>
     {error && <p className="field-error" role="alert">{error}</p>}
     {!paged && list.ratingCount > list.items.length && <button type="button" onClick={() => open(1)} disabled={loading}>{loading ? "Loading…" : "Show all reviews"}</button>}
     {paged && (list.totalPages ?? 1) > 1 && <nav className="pager" aria-label="Review pages">

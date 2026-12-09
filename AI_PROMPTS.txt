@@ -757,3 +757,21 @@ in the browser against a disposable database, including making the
 original private after cloning. The student reviewed the results and the
 proposed editor layout.
 ================================================
+
+================================================
+Date: 2026-12-09
+Student: omarwael16004383
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: BLG-01 to BLG-12, GEN-09 (Milestone 2, Phase 21)
+Prompt summary:
+Build Phase 21 of the frontend: the community feed, post editor, My
+Posts, comments, likes, author pages and content reports.
+How the output was used:
+Claude built the feed and search, the post page with likes and comments,
+the editor with tags, draft/published status and images, My Posts, author
+pages and a reusable report button. It added a small backend endpoint so
+the page knows whether the reader already likes a post. It followed one
+story from draft to published, interaction from a second account and a
+report kept for the admin phase, against a disposable database. The
+student reviewed the results.
+================================================

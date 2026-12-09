@@ -179,3 +179,22 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: .5rem; pad
   .trip-layout { grid-template-columns: 1fr; }
   .trip-layout aside { position: static; order: -1; }
 }
+
+/* Phase 21: community */
+.post-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.post-card { display: grid; grid-template-columns: auto 1fr; gap: 1rem; background: white; border: 1px solid var(--line); border-radius: .85rem; padding: 1rem; }
+.post-card h2 { margin: 0 0 .2rem; }
+.post-card p { margin: .25rem 0; }
+.post-cover { width: 9rem; height: 7rem; object-fit: cover; border-radius: .6rem; }
+.post-card:not(:has(.post-cover)) { grid-template-columns: 1fr; }
+.post-body { font-size: 1.08rem; max-width: 44rem; }
+.post-body p { white-space: pre-line; }
+.post-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block: 1rem; }
+.like-button { background: white; color: var(--ink); border: 1px solid var(--line); }
+.like-button.liked { background: #fde8ec; border-color: #c2185b; color: #8a1040; }
+.report-link { font-size: .9rem; color: var(--muted); }
+.report-done { font-size: .9rem; }
+@media (max-width: 640px) {
+  .post-card { grid-template-columns: 1fr; }
+  .post-cover { width: 100%; height: 11rem; }
+}
