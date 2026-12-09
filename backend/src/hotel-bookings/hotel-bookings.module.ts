@@ -1,3 +1,4 @@
+import { Review, ReviewSchema } from '../reviews/schemas/review.schema';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module';
@@ -40,6 +41,7 @@ import {
       { name: Payment.name, schema: PaymentSchema },
       { name: Refund.name, schema: RefundSchema },
       { name: Notification.name, schema: NotificationSchema },
+      { name: Review.name, schema: ReviewSchema },
     ]),
   ],
   controllers: [HotelBookingsController],

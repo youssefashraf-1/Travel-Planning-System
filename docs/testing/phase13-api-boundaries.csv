@@ -29,6 +29,7 @@ PUT,/api/airlines/{id}/cancellation-policy,401
 DELETE,/api/airlines/{id}/logo,401
 PUT,/api/airlines/{id}/logo,401
 GET,/api/airports,200
+GET,/api/attractions,200
 PATCH,/api/auth/change-password,401
 POST,/api/auth/forgot-password,400
 POST,/api/auth/login,400
@@ -44,10 +45,13 @@ POST,/api/bookings/{type}/{id}/accept-policies,401
 GET,/api/bookings/{type}/{id}/policies,401
 DELETE,/api/budgets/{id},401
 PATCH,/api/budgets/{id},401
+GET,/api/cities,200
 GET,/api/comments/mine,401
 DELETE,/api/comments/{id},401
 PATCH,/api/comments/{id},401
 GET,/api/content/mine/{type}/{id},401
+GET,/api/countries,200
+GET,/api/currencies,200
 GET,/api/favourites,401
 POST,/api/favourites,401
 DELETE,/api/favourites/{type}/{id},401

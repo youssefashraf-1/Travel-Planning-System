@@ -1,4 +1,7 @@
 import { cabinOptions, passengerError } from "./flight-search";
+import { stayError } from "./hotels";
+
+export type HotelStay = { checkIn: string; checkOut: string; guests: string; rooms: string };
 
 export const actionLabels = {
   "book-flight": "Book flight",
@@ -16,7 +19,7 @@ export function isAccountAction(action: string): action is AccountAction {
 export function actionPath(action: AccountAction, id?: string, returnId?: string, flightOptions?: {
   party?: string;
   cabin?: string;
-}) {
+}, stay?: HotelStay) {
   const query = new URLSearchParams();
   if (id) query.set("id", id);
   if (action === "book-flight") {
@@ -24,13 +27,19 @@ export function actionPath(action: AccountAction, id?: string, returnId?: string
     if (flightOptions?.party) query.set("party", flightOptions.party);
     if (flightOptions?.cabin) query.set("cabin", flightOptions.cabin);
   }
+  if (action === "book-hotel" && stay) {
+    query.set("checkIn", stay.checkIn);
+    query.set("checkOut", stay.checkOut);
+    query.set("guests", stay.guests);
+    query.set("rooms", stay.rooms);
+  }
   return `/continue/${action}${query.size ? `?${query}` : ""}`;
 }
 
 export function safeReturnPath(value: unknown) {
   if (typeof value !== "string" || value.length > 220) return undefined;
-  if (/^\/flight-bookings\/[a-f\d]{24}$/i.test(value)) return value;
-  if (/^\/bookings\/flights(\?group=(upcoming|past|cancelled)(&page=\d{1,4})?)?$/.test(value)) return value;
+  if (/^\/(flight|hotel)-bookings\/[a-f\d]{24}$/i.test(value)) return value;
+  if (/^\/bookings\/(flights|hotels)(\?group=(upcoming|past|cancelled)(&page=\d{1,4})?)?$/.test(value)) return value;
   if (!value.startsWith("/continue/")) return undefined;
   const url = new URL(value, "https://atlas.invalid");
   if (url.origin !== "https://atlas.invalid" || url.hash) return undefined;
@@ -39,6 +48,13 @@ export function safeReturnPath(value: unknown) {
   const id = url.searchParams.get("id");
   if (action === "write-post") return id === null ? actionPath(action) : undefined;
   if (!id || !/^[a-f\d]{24}$/i.test(id)) return undefined;
+  if (action === "book-hotel") {
+    const stay = ["checkIn", "checkOut", "guests", "rooms"].map((key) => url.searchParams.get(key) ?? "");
+    if ([...url.searchParams.keys()].some((key) => !["id", "checkIn", "checkOut", "guests", "rooms"].includes(key))) return undefined;
+    if (stay.some(Boolean) && stayError(stay[0], stay[1], stay[2], stay[3])) return undefined;
+    return actionPath(action, id, undefined, undefined, stay.some(Boolean)
+      ? { checkIn: stay[0], checkOut: stay[1], guests: stay[2], rooms: stay[3] } : undefined);
+  }
   const returnId = url.searchParams.get("returnId");
   if (returnId !== null && (action !== "book-flight" || !/^[a-f\d]{24}$/i.test(returnId) || returnId.toLowerCase() === id.toLowerCase())) return undefined;
   const party = url.searchParams.get("party");

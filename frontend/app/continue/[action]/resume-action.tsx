@@ -5,16 +5,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { accountPath, currentAccount, type Account } from "../../../lib/auth";
 import type { FlightDetail } from "../../../lib/backend";
+import type { HotelDetails } from "../../../lib/hotels";
 import { BookingForm } from "./booking-form";
+import { HotelBookingForm } from "./hotel-booking-form";
 import { loginPath, type AccountAction } from "../../../lib/intent";
 
-const details: Record<Exclude<AccountAction, "book-flight">, string> = {
-  "book-hotel": "Hotel selection saved. Room selection and checkout will be added in the hotel booking phase.",
-  "review-stay": "Reservation selection saved. Review eligibility and the review form will be added in the hotel phase.",
+const details: Record<Exclude<AccountAction, "book-flight" | "book-hotel" | "review-stay">, string> = {
   "write-post": "Your post action was restored. The editor will be added in the community phase.",
 };
 
-export function ResumeAction({ action, title, path, id, flights, party, cabin, tooMany }: {
+export function ResumeAction({ action, title, path, id, flights, party, cabin, tooMany, hotel, stay }: {
   action: AccountAction;
   title: string;
   path: string;
@@ -23,6 +23,8 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
   party?: number[];
   cabin?: string;
   tooMany?: boolean;
+  hotel?: HotelDetails;
+  stay?: { guests: number; rooms: number };
 }) {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -41,10 +43,12 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
       const home = accountPath(account.role);
       if (account.role !== "traveler") return router.replace(home);
       if (account.mustChangePassword) return router.replace(`${home}?returnTo=${encodeURIComponent(path)}`);
+      // HTL-23: the review form lives on the reservation page.
+      if (action === "review-stay" && id) return router.replace(`/hotel-bookings/${id}#review`);
       setReady(true);
     }).catch(() => { if (active) setError("The account service is unavailable. Try again."); });
     return () => { active = false; };
-  }, [path, router]);
+  }, [action, id, path, router]);
 
   if (!ready) return <p className="notice" role={error ? "alert" : "status"}>{error || "Checking your account…"}</p>;
 
@@ -55,6 +59,16 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
     </>;
     return <BookingForm key={path} outbound={flights[0]} inbound={flights[1]} party={party} preferredCabin={cabin} path={path} />;
   }
+
+  if (action === "book-hotel") {
+    if (!hotel?.availability || !stay || !hotel.canBook) return <>
+      <p className="notice" role="alert">{hotel && !hotel.canBook ? "This hotel is not taking bookings right now." : "Choose dates on the hotel page to see its free rooms."}</p>
+      <Link href={id ? `/hotels/${id}` : "/hotels"}>Back to the hotel</Link>
+    </>;
+    return <HotelBookingForm hotel={hotel} guests={stay.guests} rooms={stay.rooms} />;
+  }
+
+  if (action === "review-stay") return <p className="notice" role="status">Opening your reservation…</p>;
 
   return <section className="auth-panel">
     <h1>{title}</h1>
