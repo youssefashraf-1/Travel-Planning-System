@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { HoldStatus } from "./hold-status";
+import { BookingView } from "./booking-view";
 
-export default async function HoldPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function FlightBookingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[a-f\d]{24}$/i.test(id)) notFound();
-  return <HoldStatus id={id} />;
+  return <BookingView id={id} />;
 }

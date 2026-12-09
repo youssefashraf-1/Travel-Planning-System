@@ -76,3 +76,37 @@ dialog form[method="dialog"] { margin-top: 1rem; }
 .bag-row { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; margin-bottom: .75rem; }
 .booking-totals { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; margin: 0; }
 .booking-totals dd { margin: 0; text-align: end; }
+
+/* Phase 18: checkout, confirmation, booking list */
+.checkout { display: grid; gap: .25rem; margin-block: 1rem; }
+.checkout > button { justify-self: start; }
+.policies h3 { margin-bottom: .25rem; }
+.policies h4 { margin-block: .5rem .25rem; }
+.policies section + section { border-top: 1px solid var(--line); margin-top: 1rem; }
+.accepted { border-color: #1f7a4d; }
+.card-form { display: grid; gap: 1rem; margin-block: 1rem; }
+.card-form button { justify-self: start; }
+.link-button { background: none; color: var(--blue); padding: 0; min-height: auto; text-decoration: underline; }
+.hold-timer strong[role="timer"] { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.confirmation { border-color: #1f7a4d; }
+.reference { font-size: 2rem; font-weight: 800; letter-spacing: .12em; margin-block: 0 .5rem; }
+.refund-refunded { border-color: #1f7a4d; }
+.refund-failed { border-color: #9b2530; }
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: 1rem; }
+.tabs a { padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--ink); text-decoration: none; font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--ink); color: white; border-color: var(--ink); }
+.booking-list { list-style: none; padding: 0; }
+.booking-row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
+.booking-row h2 { margin: 0 0 .25rem; }
+.booking-row p { margin: 0; }
+.booking-row-side { display: grid; gap: .3rem; justify-items: end; text-align: end; }
+.badge { padding: .1rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: var(--surface); border: 1px solid var(--line); }
+.status-confirmed, .status-completed { color: #1f7a4d; border-color: #1f7a4d; }
+.status-pending_payment { color: #8a5a00; border-color: #8a5a00; }
+.status-cancelled, .status-expired { color: #9b2530; border-color: #9b2530; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+@media (max-width: 640px) {
+  .booking-row { grid-template-columns: 1fr; }
+  .booking-row-side { justify-items: start; text-align: start; }
+  .checkout > button, .card-form button { width: 100%; }
+}

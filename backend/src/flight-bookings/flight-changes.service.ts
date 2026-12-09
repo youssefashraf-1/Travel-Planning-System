@@ -1,3 +1,4 @@
+import { formatMoney } from '../common/format-money';
 import {
   BadRequestException,
   ConflictException,
@@ -434,7 +435,7 @@ export class FlightChangesService
           message:
             `Your booking ${booking.reference} now uses flight ${flight?.flightNumber ?? ''} on ${flight?.departureLocalDate ?? ''}.` +
             (change.refundMinorUnits > 0
-              ? ` ${change.refundMinorUnits} ${change.currency} minor units are being refunded.`
+              ? ` ${formatMoney(change.refundMinorUnits, change.currency)} is being refunded.`
               : ''),
           eventKey: `flight-change:${change._id.toString()}`,
         },
