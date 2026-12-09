@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BackendHttpError, getBackend } from "../../../lib/backend";
 import { money } from "../../../lib/money";
 import { categoryLabels, type CategoryTotals, type PublicTrip } from "../../../lib/trips";
+import { ReportButton } from "../../_components/report-button";
 import { CloneButton } from "./clone-button";
 
 const load = (id: string, currency?: string) =>
@@ -36,6 +37,7 @@ export default async function PublicTripPage({ params, searchParams }: { params:
     <p>By <Link href={`/authors/${trip.authorId}`}>{trip.authorName}</Link> · {trip.countryNames.join(", ")} · {trip.dayCount} {trip.dayCount === 1 ? "day" : "days"} from {trip.startDate}</p>
     {trip.clonedFrom && <p className="muted">Based on a trip by <Link href={`/authors/${trip.clonedFrom.originalAuthorId}`}>{trip.clonedFrom.originalAuthorName}</Link>.</p>}
     <CloneButton id={trip.id} />
+    <ReportButton type="itinerary" id={trip.id} returnTo={`/explore/${trip.id}`} />
     {trip.groups.length > 0 && <section className="notice"><h2>Route</h2><ol className="plain-list route">{trip.groups.map((group) =>
       <li key={group.number}><strong>{group.cityName}</strong> · day {group.firstDay}{group.dayCount > 1 ? `–${group.lastDay}` : ""} ({group.dayCount} {group.dayCount === 1 ? "day" : "days"})</li>)}</ol></section>}
     {trip.days.map((day) => <section key={day.id} className="day-card">

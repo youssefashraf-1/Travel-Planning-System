@@ -45,6 +45,7 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
       if (account.mustChangePassword) return router.replace(`${home}?returnTo=${encodeURIComponent(path)}`);
       // HTL-23: the review form lives on the reservation page.
       if (action === "review-stay" && id) return router.replace(`/hotel-bookings/${id}#review`);
+      if (action === "write-post") return router.replace("/community/new");
       setReady(true);
     }).catch(() => { if (active) setError("The account service is unavailable. Try again."); });
     return () => { active = false; };
@@ -68,7 +69,7 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
     return <HotelBookingForm hotel={hotel} guests={stay.guests} rooms={stay.rooms} />;
   }
 
-  if (action === "review-stay") return <p className="notice" role="status">Opening your reservation…</p>;
+  if (action === "review-stay" || action === "write-post") return <p className="notice" role="status">Opening…</p>;
 
   return <section className="auth-panel">
     <h1>{title}</h1>

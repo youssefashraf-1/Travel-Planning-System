@@ -138,6 +138,7 @@ POST,/api/posts/{id}/images,401
 DELETE,/api/posts/{id}/images/{imageId},401
 PATCH,/api/posts/{id}/itinerary,401
 DELETE,/api/posts/{id}/like,401
+GET,/api/posts/{id}/like,401
 POST,/api/posts/{id}/like,401
 GET,/api/refunds/{id},401
 POST,/api/reports,401

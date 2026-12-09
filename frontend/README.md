@@ -63,3 +63,7 @@ The checkout component (`app/_components/checkout.tsx`) takes `type="hotel"` for
 ## Trips (Phase 20)
 
 `/trips` lists the traveler's itineraries and creates new ones (private by default). `/trips/<id>` is the planner: details and visibility, a route of city groups with hotel-search links (check-in on the group's first day, check-out the day after its last) and a flight search from a chosen airport to the first city on the trip's dates, day cards with notes, activities (with JPG/PNG images), daily budgets and intercity transport, and budget totals in any supported currency using the backend's daily FXRatesAPI rates. `/explore` searches public trips by title, country, city and length; `/explore/<id>` is the read-only public page with Clone. Public pages render on each request so visibility changes apply at once.
+
+## Community (Phase 21)
+
+`/community` is the public feed (newest first) with keyword search (title, tag or author; most liked and discussed first) and tag filters. `/community/posts/<id>` shows a published post with likes, chronological comments and report buttons. `/community/new` and `/community/edit/<id>` write posts (Draft or Published, up to five tags of 30 characters, up to five images after the first save); `/community/mine` lists the author's posts including drafts. `/authors/<id>` shows an author's published posts and public trips. Reports can be sent once per post, comment, hotel review or public trip.
