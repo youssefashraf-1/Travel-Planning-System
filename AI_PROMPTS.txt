@@ -775,3 +775,23 @@ story from draft to published, interaction from a second account and a
 report kept for the admin phase, against a disposable database. The
 student reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-09
+Student: dodoMKE
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: FLT-01 to FLT-09, FLT-29, HTL-01 to HTL-10,
+HTL-22, ACC-14 (Milestone 2, Phase 22)
+Prompt summary:
+Build Phase 22 of the frontend: the airline and hotel moderator
+dashboards.
+How the output was used:
+Claude built the airline dashboard (profile, logo, baggage pricing,
+cancellation tiers, flights by status, flight creation, schedule and
+cabin editing, bookings, passenger CSV and flight cancellation) and the
+hotel dashboard (profile, photos, policies, rooms, availability and
+blocked dates, room calendar and reservations). It added backend
+endpoints so an airline moderator can list their own flights with seat
+counts. It tested both roles in the browser against a disposable
+database, including ownership checks. The student reviewed the results.
+================================================

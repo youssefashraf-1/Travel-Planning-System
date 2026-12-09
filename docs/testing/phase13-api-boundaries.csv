@@ -26,6 +26,8 @@ GET,/api/airlines/{id},404
 PATCH,/api/airlines/{id},401
 PUT,/api/airlines/{id}/baggage-policy,401
 PUT,/api/airlines/{id}/cancellation-policy,401
+GET,/api/airlines/{id}/flights,401
+GET,/api/airlines/{id}/flights/{flightId},401
 DELETE,/api/airlines/{id}/logo,401
 PUT,/api/airlines/{id}/logo,401
 GET,/api/airports,200
