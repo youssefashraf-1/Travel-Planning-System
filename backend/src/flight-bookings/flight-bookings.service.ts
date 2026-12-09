@@ -1,3 +1,4 @@
+import { formatMoney } from '../common/format-money';
 import {
   BadRequestException,
   ConflictException,
@@ -490,7 +491,7 @@ export class FlightBookingsService {
             title: 'Flight booking cancelled',
             message:
               refundMinorUnits > 0
-                ? `Your booking ${booking.reference} was cancelled. A refund of ${percentage}% (${refundMinorUnits} ${booking.currency} minor units) is being processed.`
+                ? `Your booking ${booking.reference} was cancelled. A refund of ${percentage}% (${formatMoney(refundMinorUnits, booking.currency)}) is being processed.`
                 : `Your booking ${booking.reference} was cancelled. No refund is due under the airline's cancellation policy.`,
             eventKey: `flight-booking-cancelled:${booking._id.toString()}`,
           },

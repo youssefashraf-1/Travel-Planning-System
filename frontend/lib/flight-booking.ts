@@ -48,10 +48,48 @@ export type BookingQuote = {
   currency: string;
 };
 
+export type BookingStatus = "pending_payment" | "expired" | "confirmed" | "completed" | "cancelled";
+
 export type FlightHold = BookingQuote & {
   id: string;
-  status: "pending_payment" | "expired" | "confirmed" | "completed" | "cancelled";
+  status: BookingStatus;
   holdExpiresAt: string;
+};
+
+/** GET /api/flight-bookings/:id (FLT-25): the full booking. */
+export type FlightBooking = FlightHold & {
+  tripType: "one_way" | "round_trip";
+  reference?: string;
+  policyAcceptedAt?: string;
+  cancellationTiers: { daysBeforeDeparture: number; refundPercentage: number }[];
+  cancellation?: { allowed: boolean; refundPercentage: number; refundMinorUnits: number };
+  refund?: { id: string; amountMinorUnits: number; currency: string; status: "pending" | "refunded" | "failed" };
+  createdAt: string;
+  segments: (BookingQuote["segments"][number] & { departureAt: string; arrivalAt: string })[];
+};
+
+export type BookingGroup = "upcoming" | "past" | "cancelled";
+
+export type FlightBookingListItem = Pick<FlightBooking, "id" | "reference" | "status" | "tripType" | "segments" | "totalMinorUnits" | "currency"> & {
+  passengerCount: number;
+  holdExpiresAt?: string;
+};
+
+export type FlightBookingList = {
+  group: BookingGroup;
+  items: FlightBookingListItem[];
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+};
+
+export const statusLabel: Record<BookingStatus, string> = {
+  pending_payment: "Pending payment",
+  expired: "Expired",
+  confirmed: "Confirmed",
+  completed: "Completed",
+  cancelled: "Cancelled",
 };
 
 export const legLabel: Record<Leg, string> = { outbound: "Outbound", return: "Return" };

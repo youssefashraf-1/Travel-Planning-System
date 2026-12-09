@@ -1,3 +1,4 @@
+import { formatMoney } from '../common/format-money';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { Connection, Model, Types } from 'mongoose';
@@ -193,7 +194,7 @@ export class RefundsService {
           )
         : null;
       if (!booking) return;
-      const amount = `${updated.amountMinorUnits} ${updated.currency} minor units`;
+      const amount = formatMoney(updated.amountMinorUnits, updated.currency);
       await this.notifications
         .updateOne(
           {

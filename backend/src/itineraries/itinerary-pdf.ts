@@ -1,4 +1,4 @@
-import { minorUnitDigits } from '../exchange-rates/exchange-rates.service';
+import { formatMoney } from '../common/format-money';
 import { buildPdf } from '../flight-bookings/e-ticket-pdf';
 import type {
   BudgetSummaryDto,
@@ -15,11 +15,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   intercity_transport: 'Intercity transport',
 };
 
-/** Formats minor units with the currency's own number of decimals. */
-export function formatMoney(minorUnits: number, currency: string): string {
-  const digits = minorUnitDigits(currency);
-  return `${(minorUnits / 10 ** digits).toFixed(digits)} ${currency}`;
-}
+export { formatMoney };
 
 /**
  * ITN-28 (optional): a printable PDF of the itinerary with its days,

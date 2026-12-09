@@ -41,6 +41,11 @@ export async function withRenewal(send: () => Promise<Response>) {
   return response;
 }
 
+/** A same-origin NestJS request that renews an expired session once. */
+export function apiRequest(path: string, method = "GET", body?: object) {
+  return withRenewal(() => request(path, method, body));
+}
+
 export function currentAccount() {
   return withRenewal(() => authRequest("me"));
 }
