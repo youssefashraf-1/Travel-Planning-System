@@ -834,3 +834,22 @@ private API answers that browsers could cache (NestJS now sends
 Cache-Control: private, no-store, with a new API test). The student
 reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-10
+Student: ahmedsalahh06
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ACC-02, ACC-07, FLT-27, FLT-28, HTL-26, ITN-27,
+ITN-28, BLG-13, BON-01, BON-02 (optional; Milestone 2, Phase 25)
+Prompt summary:
+Run Phase 25: build the frontend for the optional features the backend
+already supports and verify each one.
+How the output was used:
+Claude added pages and panels for email verification, password reset,
+seat selection, flight changes (with Stripe payment of the difference),
+hotel review replies, trip booking links and PDF export, trips on blog
+posts, favourites and admin analytics. The verification email now links
+to the frontend page. Each feature was tested in the browser against a
+disposable database and Stripe test mode. The student reviewed the
+results.
+================================================

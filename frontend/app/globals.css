@@ -242,3 +242,14 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: .5rem; pad
 .room-table td { overflow-wrap: anywhere; min-width: 0; }
 select, input, textarea { max-width: 100%; }
 .auth-form, .auth-field { grid-template-columns: minmax(0, 1fr); }
+
+/* Phase 25: optional features. */
+.favourite-item { display: flex; gap: 1rem; align-items: flex-start; }
+.favourite-item h2 { font-size: 1.1rem; margin-block: .25rem; }
+.favourite-thumb { width: 7rem; height: 5rem; object-fit: cover; border-radius: .5rem; flex: none; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin-block: 1rem; }
+.stat { display: grid; gap: .2rem; margin: 0; }
+.stat strong { font-size: 1.25rem; }
+.linked-bookings li { padding-block: .25rem; }
+.trip-layout > * { min-width: 0; }
+.inline-field { max-width: 100%; min-width: 0; flex-wrap: wrap; } .inline-field select, .inline-field input { min-width: 0; max-width: 100%; }

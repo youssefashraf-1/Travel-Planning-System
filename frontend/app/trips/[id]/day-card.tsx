@@ -10,6 +10,7 @@ import {
   type Activity, type BudgetCategory, type BudgetEntry, type Day, type Transport, type Trip,
 } from "../../../lib/trips";
 import { ConfirmButton } from "../../_components/confirm-button";
+import { DayBookings } from "./linked-bookings";
 
 type Shared = { trip: Trip; cities: City[]; currencies: string[]; onTrip: (trip: Trip) => void; reload: () => Promise<void> };
 const errorText = (caught: unknown, fallback: string) => (caught instanceof ApiError ? caught.message : fallback);
@@ -213,6 +214,7 @@ export function DayCard({ day, trip, cities, currencies, onTrip, reload }: { day
       <label className="auth-field wide">Notes<textarea rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
       <div className="account-actions wide"><button type="submit">Save day</button><button type="button" onClick={() => setEditing(false)}>Cancel</button></div>
     </form> : day.notes && <p className="day-notes">{day.notes}</p>}
+    <DayBookings trip={trip} day={day} onTrip={onTrip} />
 
     <h4>Activities</h4>
     {day.activities.length ? <ul className="plain-list">{day.activities.map((activity) => <ActivityItem key={activity.id} activity={activity} currencies={currencies} onTrip={onTrip} reload={reload} />)}</ul> : <p className="muted">No activities yet.</p>}

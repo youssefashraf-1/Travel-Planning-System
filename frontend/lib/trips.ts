@@ -9,7 +9,21 @@ export interface Activity { id: string; name: string; description: string; local
 export interface BudgetEntry extends Money { id: string; category: BudgetCategory; description?: string }
 export interface Transport extends Money { id: string; mode: string; fromCityId: string; fromCityName: string; toCityId: string; toCityName: string }
 
+/** ITN-27 (optional): a confirmed booking linked to a day. */
+export interface LinkedBooking {
+  id: string;
+  bookingType: "flight" | "hotel";
+  bookingId: string;
+  reference?: string;
+  status: string;
+  title: string;
+  amountMinorUnits: number;
+  currency: string;
+  countsInBudget: boolean;
+}
+
 export interface Day {
+  linkedBookings?: LinkedBooking[];
   id: string;
   number: number;
   date: string;

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { money } from "../../lib/money";
 import {
   acceptPolicies, ApiError, getPayment, getPolicies, retryPayment, savedPaymentId, startPayment,
-  type BookingPolicies, type BookingType, type Payment,
+  type BookingPolicies, type BookingType, type Payment, type PaymentType,
 } from "../../lib/payments";
 import { PoliciesPanel } from "./policies-panel";
 
@@ -192,4 +192,40 @@ export function Checkout({ type, bookingId, onDone }: {
       <button type="button" className="link-button" onClick={checkStatus} disabled={checking}>{checking ? "Checking…" : "Check payment status"}</button>
     </div>}
   </section>;
+}
+
+/**
+ * FLT-27 (optional): pays an amount that needs no policy step, such as the
+ * fare difference of a flight change, with the same Stripe card form.
+ */
+export function PayDifference({ type, id, onDone }: { type: PaymentType; id: string; onDone: () => void }) {
+  const [payment, setPayment] = useState<Payment>();
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const handle = useCallback((outcome: Outcome) => {
+    if (outcome.kind === "confirmed" || outcome.kind === "expired") return onDone();
+    if (outcome.kind === "processing") setMessage("Stripe is still processing the payment. Check again in a moment; you will not be charged twice.");
+    if (outcome.kind === "declined") setMessage(outcome.message);
+  }, [onDone]);
+  async function start() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const started = await startPayment(type, id);
+      if (started.status === "succeeded") return onDone();
+      setPayment(started);
+    } catch (error) {
+      setMessage(error instanceof ApiError ? error.message : "Could not start the payment.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!publishableKey) return <p className="notice" role="alert">Card payments are not set up on this site.</p>;
+  return <div className="notice">
+    {!payment?.clientSecret && <button type="button" onClick={start} disabled={busy}>{busy ? "Starting…" : "Pay the difference"}</button>}
+    {message && <p className="field-error" role="alert">{message}</p>}
+    {payment?.clientSecret && <Elements stripe={getStripe()} options={{ clientSecret: payment.clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#1264e8" } } }}>
+      <CardForm payment={payment} onOutcome={handle} />
+    </Elements>}
+  </div>;
 }

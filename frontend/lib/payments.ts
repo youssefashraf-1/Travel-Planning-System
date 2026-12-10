@@ -1,6 +1,8 @@
 import { apiRequest, errorMessages } from "./auth";
 
 export type BookingType = "flight" | "hotel";
+/** What a payment can be for: a booking, or the fare difference of a flight change (FLT-27). */
+export type PaymentType = BookingType | "flight_change";
 export type PaymentStatus = "pending" | "succeeded" | "failed" | "cancelled";
 export type RefundStatus = "pending" | "refunded" | "failed";
 
@@ -74,11 +76,11 @@ export const retryPayment = async (id: string) =>
   readJson<Payment>(await apiRequest(`/api/payments/${id}/retry`, "POST", {}), "Could not restart the payment.");
 
 /** The payment id saved for a booking in this browser tab, if any. */
-const savedKey = (type: BookingType, id: string) => `atlas-payment:${type}:${id}`;
-export function savedPaymentId(type: BookingType, id: string) {
+const savedKey = (type: PaymentType, id: string) => `atlas-payment:${type}:${id}`;
+export function savedPaymentId(type: PaymentType, id: string) {
   try { return sessionStorage.getItem(savedKey(type, id)) ?? undefined; } catch { return undefined; }
 }
-export function savePaymentId(type: BookingType, id: string, paymentId: string) {
+export function savePaymentId(type: PaymentType, id: string, paymentId: string) {
   try { sessionStorage.setItem(savedKey(type, id), paymentId); } catch { /* private mode */ }
 }
 
@@ -87,7 +89,7 @@ export function savePaymentId(type: BookingType, id: string, paymentId: string) 
  * progress, so a second click or a page refresh never makes a second
  * PaymentIntent. Returns the payment with a client secret for Elements.
  */
-export async function startPayment(type: BookingType, bookingId: string): Promise<Payment> {
+export async function startPayment(type: PaymentType, bookingId: string): Promise<Payment> {
   const existing = savedPaymentId(type, bookingId);
   if (existing) {
     const payment = await getPayment(existing).catch(() => undefined);

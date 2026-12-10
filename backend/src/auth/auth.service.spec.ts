@@ -116,7 +116,7 @@ describe('AuthService', () => {
         expect.objectContaining({
           to: 'mona.hassan@example.com',
           text: expect.stringContaining(
-            'http://api.test/api/auth/verify-email?token=token-1',
+            'http://app.test/verify-email?token=token-1',
           ),
         }),
       );

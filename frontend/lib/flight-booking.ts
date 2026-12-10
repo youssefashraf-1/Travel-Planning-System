@@ -21,6 +21,8 @@ type QuotedPassenger = Pick<Passenger, "fullName" | "dateOfBirth" | "passportOrI
     fareMinorUnits: number;
     extraBagWeightsKg: number[];
     baggageFeeMinorUnits: number;
+    /** FLT-28 (optional): the chosen seat, if any. */
+    seat?: string;
   }[];
 };
 

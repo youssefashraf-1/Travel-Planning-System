@@ -4,7 +4,7 @@ import { HotelDashboard } from "./hotel-dashboard";
 
 export const metadata: Metadata = { title: "Hotel dashboard · Atlas" };
 
-const tabs = ["profile", "rooms", "calendar", "reservations"] as const;
+const tabs = ["profile", "rooms", "calendar", "reservations", "reviews"] as const;
 
 export default async function HotelDashboardPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { tab } = await searchParams;
