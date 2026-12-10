@@ -7,6 +7,7 @@ import { apiRequest, errorMessages, withRenewal } from "../../lib/auth";
 import { MAX_TAGS, parseTags, tagsError, type PostDetails, type PostStatus } from "../../lib/blog";
 import { loginPath } from "../../lib/intent";
 import { PostTrip } from "./post-trip";
+import { reportFieldError } from "../_components/form-validation";
 import { ConfirmButton } from "../_components/confirm-button";
 
 const MAX_IMAGES = 5;
@@ -48,12 +49,15 @@ export function PostEditor({ id }: { id?: string }) {
     }).catch(() => setError("Could not load the post.")).finally(() => setLoading(false));
   }, [id, returnTo, router]);
 
-  async function save(event: FormEvent) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const list = parseTags(tags);
-    const issue = !title.trim() ? "Enter a title." : !body.trim() ? "Write the story before saving." : tagsError(list);
-    setError(issue);
-    if (issue) return;
+    setError("");
+    const form = event.currentTarget;
+    if (!title.trim()) return reportFieldError(form, "title", "Enter a title.");
+    if (!body.trim()) return reportFieldError(form, "body", "Write the story before saving.");
+    const issue = tagsError(list);
+    if (issue) return reportFieldError(form, "tags", issue);
     setSaving(true);
     setNotice("");
     try {
@@ -97,9 +101,9 @@ export function PostEditor({ id }: { id?: string }) {
     <p className="eyebrow"><Link href="/community/mine">My posts</Link></p>
     <h1>{id ? "Edit post" : "Write a post"}</h1>
     <form className="auth-form notice" onSubmit={save}>
-      <label className="auth-field">Title<input value={title} onChange={(event) => setTitle(event.target.value)} required /></label>
-      <label className="auth-field">Story<textarea rows={12} value={body} onChange={(event) => setBody(event.target.value)} required /></label>
-      <label className="auth-field">Tags (optional, comma separated)<input value={tags} onChange={(event) => setTags(event.target.value)} placeholder="egypt, food, budget" /></label>
+      <label className="auth-field">Title<input name="title" value={title} onChange={(event) => setTitle(event.target.value)} required /></label>
+      <label className="auth-field">Story<textarea name="body" rows={12} value={body} onChange={(event) => setBody(event.target.value)} required /></label>
+      <label className="auth-field">Tags (optional, comma separated)<input name="tags" value={tags} onChange={(event) => setTags(event.target.value)} placeholder="egypt, food, budget" /></label>
       <p className="muted">{list.length} / {MAX_TAGS} tags{list.length ? `: ${list.map((tag) => `#${tag}`).join(" ")}` : ""}</p>
       <fieldset className="rating-input">
         <legend>Status</legend>

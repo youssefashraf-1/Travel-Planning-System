@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
+import { reportFieldError } from "../_components/form-validation";
 import type { Airport } from "../../lib/backend";
 import { cabinOptions, passengerError, priceRange, searchDefaults, sortOptions, type SearchValues } from "../../lib/flight-search";
 
@@ -9,7 +10,6 @@ const regions = new Intl.DisplayNames(["en"], { type: "region" });
 
 export function SearchForm({ airports, values = searchDefaults }: { airports: Airport[]; values?: SearchValues }) {
   const [trip, setTrip] = useState(values.trip);
-  const [error, setError] = useState("");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -17,16 +17,23 @@ export function SearchForm({ airports, values = searchDefaults }: { airports: Ai
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const value = (name: string) => String(data.get(name) ?? "");
-    const issue = value("from") === value("to") ? "Choose two different airports."
-      : passengerError(value("adults"), value("children"), value("infants"))
-        || priceRange(value("minPrice"), value("maxPrice")).error
-        || (trip === "round_trip" && value("returnDate") < value("date") ? "Return date cannot be earlier than departure." : "");
-    setError(issue);
-    if (!issue) {
-      const query = new URLSearchParams();
-      for (const [key, item] of data) query.set(key, String(item));
-      startTransition(() => router.push(`/flights?${query}`));
+    const form = event.currentTarget;
+    if (value("from") === value("to")) return reportFieldError(form, "to", "Choose two different airports.");
+    if (trip === "round_trip" && value("returnDate") < value("date")) {
+      return reportFieldError(form, "returnDate", "Return date cannot be earlier than departure.");
     }
+    const passengers = passengerError(value("adults"), value("children"), value("infants"));
+    if (passengers) {
+      const field = ["adults", "children", "infants"].find((name) => !/^\d+$/.test(value(name)) || !Number.isSafeInteger(Number(value(name))));
+      return reportFieldError(form, field ?? (Number(value("adults")) < 1 ? "adults" : "infants"), passengers);
+    }
+    const prices = priceRange(value("minPrice"), value("maxPrice"));
+    if (prices.error) {
+      return reportFieldError(form, priceRange(value("minPrice"), "").error ? "minPrice" : "maxPrice", prices.error);
+    }
+    const query = new URLSearchParams();
+    for (const [key, item] of data) query.set(key, String(item));
+    startTransition(() => router.push(`/flights?${query}`));
   }
 
   return (
@@ -54,7 +61,6 @@ export function SearchForm({ airports, values = searchDefaults }: { airports: Ai
       <button type="submit" disabled={!airports.length || pending}>Search flights</button>
       <p className="search-note muted">Price filters apply to the fare per adult or child, for each leg.</p>
       {pending && <p className="search-note" role="status">Searching flights…</p>}
-      {error && <p className="search-error" role="alert">{error}</p>}
     </form>
   );
 }
