@@ -11,6 +11,7 @@ export interface Account {
   email: string;
   role: keyof typeof roleRoutes;
   mustChangePassword: boolean;
+  emailVerified?: boolean;
 }
 
 export function accountPath(role: Account["role"]) {

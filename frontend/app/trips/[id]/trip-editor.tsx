@@ -10,6 +10,7 @@ import { money } from "../../../lib/money";
 import { ApiError } from "../../../lib/payments";
 import { categoryLabels, MAX_DAYS, tripRequest, type BudgetSummary, type CategoryTotals, type Trip } from "../../../lib/trips";
 import { CountryPicker } from "../my-trips";
+import { BookingLinker } from "./linked-bookings";
 import { DayCard } from "./day-card";
 
 const errorText = (caught: unknown, fallback: string) => (caught instanceof ApiError ? caught.message : fallback);
@@ -149,6 +150,7 @@ export function TripEditor({ id, countries, cities, airports, currencies }: { id
         {trip.visibility === "private"
           ? <button type="button" onClick={() => setVisibility("public")}>Make public</button>
           : <><button type="button" onClick={() => setVisibility("private")}>Make private</button><Link href={`/explore/${trip.id}`}>View public page</Link></>}
+        <a href={`/api/itineraries/${trip.id}/pdf`} download={`${trip.title}.pdf`}>Download PDF</a>
       </div>
     </>}
     {message && <p className="notice" role="status">{message}</p>}
@@ -168,6 +170,8 @@ export function TripEditor({ id, countries, cities, airports, currencies }: { id
           <h3>Flights</h3>
           <FlightLink trip={trip} airports={airports} />
         </section>}
+
+        {trip.days.length > 0 && <BookingLinker trip={trip} onTrip={apply} />}
 
         {trip.groups.map((group) => <section key={group.number} className="city-group" aria-label={`${group.cityName}, days ${group.firstDay} to ${group.lastDay}`}>
           <h2 className="group-title">{group.cityName} <span className="muted">· {group.dayCount} {group.dayCount === 1 ? "day" : "days"}</span></h2>

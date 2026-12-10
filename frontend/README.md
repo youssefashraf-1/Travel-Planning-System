@@ -75,3 +75,13 @@ Airline and hotel moderators open their dashboard from their account home. `/man
 ## Administration and notifications (Phase 23)
 
 Administrators open `/admin` from their account home. The tabs are: **Accounts** (paged directory with name/email search and role and status filters; create airline or hotel moderators with a temporary password and exactly one provider; suspend, reactivate and reset passwords), **Airlines and hotels** (create providers; deactivate and reactivate them), **Bookings** (read-only flight and hotel bookings filtered by type, status and travel dates), **Reports and content** (the open reports queue with dismiss, hide and delete, plus direct moderation of any post, comment, review or itinerary by link or id) and **Audit log**. Other roles are sent to their own home. `/notifications` lists the signed-in user's notifications with an unread filter, mark as read and mark all as read; the header shows the unread count.
+
+## Optional features (Phase 25)
+
+- **Email verification and password reset:** `/verify-email` and `/reset-password` open the emailed links; `/forgot-password` asks for a link. Without SMTP the links are printed in the NestJS console. Unverified travelers see a notice with **Send a new link** on their account page.
+- **Flight bookings:** the booking page lets travelers choose seats per passenger and flight, and change a flight to another date on the same route and cabin (refund for a cheaper flight, card payment within 10 minutes for a dearer one).
+- **Trips:** link confirmed bookings to a day (they count in the budget) and **Download PDF**.
+- **Posts:** attach one of your public trips from the post editor.
+- **Favourites:** save hotels and other travelers' public trips; see them at `/favourites`.
+- **Hotel moderators:** reply to reviews in the dashboard's **Reviews** tab.
+- **Administrators:** the **Analytics** tab shows bookings and revenue per airline and hotel for a date range.

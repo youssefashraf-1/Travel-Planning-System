@@ -9,6 +9,7 @@ import { loginPath } from "../../../lib/intent";
 import { Checkout } from "../../_components/checkout";
 import { CancelPanel, RefundStatus, TicketButton } from "./booking-actions";
 import { BookingDetails } from "./booking-details";
+import { FlightChange, SeatPicker } from "./booking-extras";
 
 type Notice = { id: string; type: string; subjectId: string; title: string; message: string; createdAt: string };
 
@@ -122,6 +123,8 @@ export function BookingView({ id }: { id: string }) {
     </>}
     {pending && booking && <Checkout type="flight" bookingId={booking.id} onDone={reload} />}
     {booking && <BookingDetails booking={booking} />}
+    {booking && <SeatPicker key={booking.segments.map((s) => s.flightId).join()} booking={booking} onSaved={reload} />}
+    {booking && <FlightChange booking={booking} onChanged={reload} />}
     {booking && <CancelPanel booking={booking} onCancelled={reload} />}
     <div className="account-actions">
       <button type="button" disabled={loading} onClick={reload}>Refresh booking status</button>

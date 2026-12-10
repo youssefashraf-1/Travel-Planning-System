@@ -7,9 +7,10 @@ import { addDays, today, type City, type HotelDetails } from "../../../lib/hotel
 import { money } from "../../../lib/money";
 import { manage, useModerator } from "../../../lib/moderator";
 import { HotelProfile } from "./hotel-profile";
+import { HotelReviewReplies } from "./hotel-review-replies";
 import { HotelRooms, type ManagedRoom } from "./hotel-rooms";
 
-type Tab = "profile" | "rooms" | "calendar" | "reservations";
+type Tab = "profile" | "rooms" | "calendar" | "reservations" | "reviews";
 type Calendar = { fromDate: string; untilDate: string; rooms: { roomId: string; label: string; days: { date: string; status: string; reference?: string }[] }[] };
 type Reservations = { items: { id: string; reference?: string; status: BookingStatus; guestName: string; checkInDate: string; checkOutDate: string; rooms: { label: string; adults: number; children: number }[]; totalMinorUnits: number; currency: string }[]; page: number; totalPages: number; totalItems: number };
 const dayLabel: Record<string, string> = { available: "Available", booked: "Booked", held: "Held", blocked: "Blocked", not_bookable: "Closed", inactive: "Inactive" };
@@ -91,7 +92,7 @@ export function HotelDashboard({ tab, cities }: { tab: Tab; cities: City[] }) {
 
   if (error || loadError) return <p className="notice" role="alert">{error || loadError}</p>;
   if (!account || !hotel || !rooms) return <p className="notice" role="status">Loading your hotel…</p>;
-  const tabs: [Tab, string][] = [["profile", "Profile and policies"], ["rooms", `Rooms (${rooms.length})`], ["calendar", "Room calendar"], ["reservations", "Reservations"]];
+  const tabs: [Tab, string][] = [["profile", "Profile and policies"], ["rooms", `Rooms (${rooms.length})`], ["calendar", "Room calendar"], ["reservations", "Reservations"], ["reviews", "Reviews"]];
 
   return <section className="booking-panel">
     <p className="eyebrow">Hotel moderator · {account.name}</p>
@@ -103,5 +104,6 @@ export function HotelDashboard({ tab, cities }: { tab: Tab; cities: City[] }) {
     {tab === "rooms" && <HotelRooms hotelId={hotel.id} rooms={rooms} reload={load} />}
     {tab === "calendar" && <RoomCalendar hotelId={hotel.id} />}
     {tab === "reservations" && <ReservationList hotelId={hotel.id} />}
+    {tab === "reviews" && <HotelReviewReplies hotelId={hotel.id} />}
   </section>;
 }

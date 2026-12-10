@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { apiRequest, errorMessages, withRenewal } from "../../lib/auth";
 import { MAX_TAGS, parseTags, tagsError, type PostDetails, type PostStatus } from "../../lib/blog";
 import { loginPath } from "../../lib/intent";
+import { PostTrip } from "./post-trip";
 import { ConfirmButton } from "../_components/confirm-button";
 
 const MAX_IMAGES = 5;
@@ -131,5 +132,6 @@ export function PostEditor({ id }: { id?: string }) {
           : <p className="muted">This post has the maximum of {MAX_IMAGES} images.</p>}
       </>}
     </section>
+    {id && post && <PostTrip post={post} onPost={setPost} />}
   </section>;
 }

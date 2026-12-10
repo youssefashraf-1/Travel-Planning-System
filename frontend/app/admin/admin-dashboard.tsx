@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { City } from "../../lib/hotels";
 import { useAdmin } from "../../lib/admin";
 import { AccountsTab } from "./accounts-tab";
+import { AnalyticsTab } from "./analytics-tab";
 import { AuditTab } from "./audit-tab";
 import { BookingsTab } from "./bookings-tab";
 import { ProvidersTab } from "./providers-tab";
@@ -26,5 +27,6 @@ export function AdminDashboard({ tab, cities }: { tab: AdminTab; cities: City[] 
     {tab === "bookings" && <BookingsTab />}
     {tab === "reports" && <ReportsTab />}
     {tab === "audit" && <AuditTab />}
+    {tab === "analytics" && <AnalyticsTab />}
   </section>;
 }

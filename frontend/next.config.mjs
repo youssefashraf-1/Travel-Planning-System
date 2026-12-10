@@ -14,6 +14,10 @@ const privateRoutes = [
   // Phase 18: checkout, payments, e-tickets, cancellation and notifications.
   `/api/flight-bookings/${id}/cancel`,
   `/api/flight-bookings/${id}/e-ticket`,
+  `/api/flight-bookings/${id}/seat`,
+  `/api/flight-bookings/${id}/change-flight`,
+  "/api/flights/search",
+  `/api/flights/${id}/seats`,
   `/api/bookings/:type(flight|hotel)/${id}/policies`,
   `/api/bookings/:type(flight|hotel)/${id}/accept-policies`,
   "/api/payments",
@@ -26,6 +30,7 @@ const privateRoutes = [
   `/api/hotel-bookings/${id}/cancel`,
   `/api/hotel-bookings/${id}/review`,
   `/api/reviews/${id}`,
+  `/api/reviews/${id}/reply`,
   // Phase 20: itineraries, budgets and sharing.
   "/api/itineraries",
   `/api/itineraries/${id}`,
@@ -37,6 +42,9 @@ const privateRoutes = [
   `/api/itineraries/${id}/transport-costs`,
   `/api/itineraries/${id}/budget-summary`,
   `/api/itineraries/${id}/clone`,
+  `/api/itineraries/${id}/pdf`,
+  `/api/itineraries/${id}/bookings`,
+  `/api/itineraries/${id}/bookings/:linkId([a-fA-F0-9]{24})`,
   `/api/activities/${id}`,
   `/api/activities/${id}/images`,
   `/api/activities/${id}/images/:imageId([a-fA-F0-9]{24})`,
@@ -50,6 +58,7 @@ const privateRoutes = [
   `/api/posts/${id}/images`,
   `/api/posts/${id}/images/:imageId([a-fA-F0-9]{24})`,
   `/api/posts/${id}/like`,
+  `/api/posts/${id}/itinerary`,
   `/api/posts/${id}/comments`,
   `/api/comments/${id}`,
   "/api/reports",
@@ -91,6 +100,10 @@ const privateRoutes = [
   `/api/admin/reports/${id}/resolve`,
   `/api/admin/content/:type(post|comment|review|itinerary)/${id}`,
   `/api/admin/content/:type(post|comment|review|itinerary)/${id}/hide`,
+  // Phase 25: optional features.
+  "/api/favourites",
+  `/api/favourites/:type(hotel|itinerary)/${id}`,
+  "/api/admin/analytics",
   "/api/notifications",
   "/api/notifications/unread-count",
   "/api/notifications/read-all",
@@ -101,7 +114,7 @@ const privateRoutes = [
 const config = {
   async rewrites() {
     const origin = new URL(process.env.BACKEND_URL ?? "http://127.0.0.1:3000").origin;
-    const auth = ["register", "login", "me", "refresh", "logout", "change-password"].map((action) => ({
+    const auth = ["register", "login", "me", "refresh", "logout", "change-password", "verify-email", "resend-verification", "forgot-password", "reset-password"].map((action) => ({
       source: `/api/auth/${action}`,
       destination: `${origin}/api/auth/${action}`,
     }));

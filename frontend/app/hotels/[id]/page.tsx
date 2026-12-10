@@ -5,6 +5,7 @@ import { BackendHttpError, getBackend } from "../../../lib/backend";
 import { ratingText, stars, stayError, type HotelDetails } from "../../../lib/hotels";
 import { actionPath } from "../../../lib/intent";
 import { money } from "../../../lib/money";
+import { FavouriteButton } from "../../_components/favourite-button";
 import { HotelReviews } from "./hotel-reviews";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -49,6 +50,7 @@ export default async function HotelPage({ params, searchParams }: { params: Prom
   return <article className="booking-panel">
     <p className="eyebrow"><Link href="/hotels">Hotels</Link> · {hotel.cityName}, {hotel.countryName}</p>
     <h1>{hotel.name}</h1>
+    <FavouriteButton type="hotel" id={hotel.id} returnTo={`/hotels/${hotel.id}`} />
     <p><span aria-label={`${hotel.starClass} star hotel`}>{stars(hotel.starClass)}</span> · {hotel.address} · {ratingText(hotel.averageRating, hotel.ratingCount)}</p>
     {!hotel.isActive && <p className="notice" role="status">This hotel is not taking bookings right now.</p>}
     {hotel.photoUrls.length > 0 && <div className="hotel-photos">

@@ -82,7 +82,7 @@ export function AuthForm({ mode, expired = false, deactivated = false, returnTo 
   return (
     <div className="auth-panel">
       <h1>{registered ? "Account created" : register ? "Create your account" : "Sign in"}</h1>
-      {registered ? <p>Continue to <Link href={loginPath(returnTo)}>sign in</Link> with your new account.</p> : (
+      {registered ? <p>We emailed you a link to verify your address; you need it before booking. Continue to <Link href={loginPath(returnTo)}>sign in</Link> with your new account.</p> : (
         <form className="auth-form" method="post" onSubmit={submit} noValidate>
           {deactivated && <p className="notice" role="status">Your account was deactivated.</p>}
           {expired && <p className="notice" role="status">Your session has expired. Please log in again.</p>}
@@ -98,6 +98,7 @@ export function AuthForm({ mode, expired = false, deactivated = false, returnTo 
             {errors.acceptTermsAndPrivacy && <span className="field-error" id="consent-error" role="alert">{errors.acceptTermsAndPrivacy}</span>}
           </>}
           <button type="submit" disabled={busy}>{busy ? "Please wait…" : register ? "Create account" : "Sign in"}</button>
+          {!register && <Link href="/forgot-password">Forgot your password?</Link>}
           <Link href={register ? loginPath(returnTo) : returnTo ? `/register?returnTo=${encodeURIComponent(returnTo)}` : "/register"}>{register ? "Already registered? Sign in" : "Create an account"}</Link>
         </form>
       )}

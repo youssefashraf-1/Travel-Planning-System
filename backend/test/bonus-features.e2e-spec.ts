@@ -295,9 +295,7 @@ describe('Bonus features (ACC-02, ACC-07, HTL-26, BLG-13, ITN-27, ITN-28, BON-01
         .expect(201);
       expect(registered.body.emailVerified).toBe(false);
       const message = lastMailTo(email);
-      expect(message.text).toContain(
-        'http://api.test/api/auth/verify-email?token=',
-      );
+      expect(message.text).toContain('http://app.test/verify-email?token=');
       expect(JSON.stringify(registered.body)).not.toContain(tokenIn(message));
 
       cookies.Newcomer = cookiesOf(await login(email));
