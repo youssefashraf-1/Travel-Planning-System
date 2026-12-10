@@ -3,7 +3,7 @@ import { listPlaces } from "../../lib/backend";
 import { AdminDashboard } from "./admin-dashboard";
 import { adminTabs } from "./tabs";
 
-export const metadata: Metadata = { title: "Administration · Atlas" };
+export const metadata: Metadata = { title: "Administration · Atlas", robots: { index: false } };
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { tab } = await searchParams;

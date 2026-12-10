@@ -239,3 +239,6 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: .5rem; pad
 .notification.unread { border-inline-start: 4px solid var(--blue); }
 .check-field { display: inline-flex; gap: .4rem; align-items: center; }
 .check-field input { width: 1.25rem; min-height: 1.25rem; accent-color: var(--blue); }
+.room-table td { overflow-wrap: anywhere; min-width: 0; }
+select, input, textarea { max-width: 100%; }
+.auth-form, .auth-field { grid-template-columns: minmax(0, 1fr); }
