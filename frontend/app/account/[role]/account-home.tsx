@@ -84,6 +84,8 @@ export function AccountHome({ path, title, returnTo }: { path: string; title: st
         {account.role === "traveler" && <p><Link href={actionPath("write-post")}>Write a post</Link></p>}
         {account.role === "airline_moderator" && <p><Link className="booking-link" href="/manage/airline">Open airline dashboard</Link></p>}
         {account.role === "hotel_moderator" && <p><Link className="booking-link" href="/manage/hotel">Open hotel dashboard</Link></p>}
+        {account.role === "admin" && <p><Link className="booking-link" href="/admin">Open admin dashboard</Link></p>}
+        <p><Link href="/notifications">View notifications</Link></p>
         {profile ? (
           <AccountSettings
             profile={profile}

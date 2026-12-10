@@ -215,3 +215,27 @@ textarea { width: 100%; border: 1px solid var(--line); border-radius: .5rem; pad
 .day-held { background: #fff4d6; color: #8a5a00; }
 .day-blocked { background: #fde2e4; color: #9b2530; }
 .day-not_bookable, .day-inactive { background: #f1f3f5; color: var(--muted); }
+
+/* Phase 23: administration and notifications. */
+.notification-bell { display: inline-flex; align-items: center; gap: .3rem; }
+.unread-count { min-width: 1.3rem; padding: 0 .35rem; border-radius: 999px; background: var(--blue); color: white; font-size: .75rem; font-weight: 700; text-align: center; line-height: 1.3rem; }
+.admin-panel { max-width: 72rem; }
+.admin-panel .inline-form { margin-block: .75rem; }
+.admin-create { margin-block: 1rem; }
+.admin-create summary { cursor: pointer; font-weight: 700; }
+.admin-create .auth-form { margin-top: .75rem; max-width: 32rem; }
+.tab-button { background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
+.tab-button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+.row-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+.badge + .badge { margin-inline-start: .25rem; }
+.status-active { background: #e7f6ec; border-color: #9fd3b0; color: #17603a; }
+.status-suspended, .status-deactivated { background: #fdecec; border-color: #f0b4b4; color: #8f1d1d; }
+.report-list, .notification-list { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.report-item p, .notification p { margin-block: .35rem; }
+.content-preview { margin-block: .75rem; padding: .75rem; border: 1px dashed var(--line); border-radius: .5rem; background: white; }
+.content-preview h3 { margin-block: .25rem; }
+.preview-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.notification h2 { font-size: 1.05rem; margin-block: .25rem; }
+.notification.unread { border-inline-start: 4px solid var(--blue); }
+.check-field { display: inline-flex; gap: .4rem; align-items: center; }
+.check-field input { width: 1.25rem; min-height: 1.25rem; accent-color: var(--blue); }
