@@ -163,7 +163,7 @@ export class AuthService {
       text:
         `Hello ${name},\n\nWelcome! Confirm your email address to start booking ` +
         `flights and hotels:\n\n` +
-        `${this.mail.apiUrl()}/api/auth/verify-email?token=${token}\n\n` +
+        `${this.mail.frontendUrl()}/verify-email?token=${token}\n\n` +
         `The link is valid for 24 hours.`,
     });
   }

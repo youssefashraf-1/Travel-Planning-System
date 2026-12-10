@@ -1,6 +1,6 @@
 AI ASSISTANCE LOG
 
-This log records material assistance from Codex for the work described below.
+This log records material assistance from AI tools (OpenAI Codex and Claude Code) for the work described below.
 Contributors record their other uses of AI separately.
 
 ================================================
@@ -599,3 +599,278 @@ getting the same seat, and seats on the e-ticket. New end-to-end tests
 cover fare increases and decreases, expiry, refund splitting and a
 simultaneous seat race. The student reviewed the results before merging.
 ================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: GEN-14, GEN-15, GEN-16, GEN-17, FLT-02, FLT-11
+Prompt summary:
+Finish the Phase 14 environment setup, load a real NestJS API
+response in the frontend, build the shared Atlas UI, and document
+rendering decisions.
+How the output was used:
+Codex configured the server-only backend origin, implemented the
+Atlas layout and a first flight search flow, and documented the
+rendering plan. The integration was checked in the browser against
+NestJS and a locally seeded MongoDB database.
+================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: ACC-01, ACC-04, ACC-05, ACC-06, ACC-19, GEN-02
+Prompt summary:
+Build registration, validation, login, role landing pages and session
+handling, and verify account suspension and lockout behavior.
+How the output was used:
+Codex implemented same-origin authentication with the existing NestJS
+cookies, built account screens, and verified the browser and API behavior
+using disposable accounts and local MongoDB.
+================================================
+
+================================================
+Date: 2026-12-07
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: ACC-07a, ACC-08, ACC-09, ACC-10, ACC-11, ACC-12, GEN-03
+Prompt summary:
+Finish profile editing, forced password changes, account deactivation,
+guest return after login and the two-traveler access checks.
+How the output was used:
+Codex added the account forms and safe local return destinations,
+verified two-account browser behavior and ran the existing NestJS
+account, ownership and content regression tests.
+================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-02, FLT-11, FLT-12
+Prompt summary:
+Build the official airport selectors, one-way and round-trip search,
+passenger counts, cabin filtering and availability display.
+How the output was used:
+Codex connected the frontend search to the existing NestJS endpoints
+and verified the selection and availability flow using seeded local data.
+================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-15, FLT-17, GEN-04, GEN-06, GEN-16
+Prompt summary:
+Finish Phase 16 with inclusive fare filters, sorting, flight details,
+search feedback, and a comparison of an overnight flight in Swagger
+and on the website.
+How the output was used:
+Codex added fare and sort controls, a live detail page, retained search
+and selection state, and recorded browser and API verification.
+================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-12, FLT-19, FLT-21
+Prompt summary:
+Collect passenger details, validate types against birth dates, support
+per-passenger baggage and display the fare breakdown before checkout.
+How the output was used:
+Codex integrated the existing NestJS booking quote with the passenger
+form and verified a round trip with synthetic passenger data.
+================================================
+
+================================================
+Date: 2026-12-08
+Student: Youssef Ashraf
+Tool: OpenAI Codex
+Related requirements: FLT-22, FLT-12, ACC-11
+Prompt summary:
+Request the ten-minute inventory hold at checkout, show its expiry,
+test the last seat from two browser sessions, and verify seat release.
+How the output was used:
+Codex connected the review to the NestJS hold and status endpoints
+and ran a two-traveler race and controlled expiry on a disposable
+local MongoDB replica set.
+================================================
+
+================================================
+Date: 2026-12-09
+Student: MohamedShabrawy16003169
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: PAY-01, PAY-02, PAY-03, FLT-22, FLT-23, FLT-25,
+FLT-26, GEN-01 (Milestone 2, Phase 18)
+Prompt summary:
+Finish Phase 18 of the frontend: flight checkout with Stripe Elements,
+confirmation and e-ticket, My Flight Bookings, cancellation and refund
+status, including any setup needed.
+How the output was used:
+Claude built a reusable checkout (policies, recorded acceptance, Stripe
+Elements, duplicate-safe payment start, decline and retry, processing and
+expired states), the booking page for every booking status, and the
+bookings list. It installed the Stripe CLI, connected webhooks to a local
+backend and tested a decline, a successful payment, expiry with an open
+payment, the e-ticket, cancellation and a Stripe refund in the browser
+against a disposable database. The student linked the Stripe CLI and
+added the publishable key themselves, and reviewed the results.
+================================================
+
+================================================
+Date: 2026-12-09
+Student: MohamedShabrawy16003169
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: HTL-11 to HTL-24, PAY-01, PAY-02, GEN-07
+(Milestone 2, Phase 19)
+Prompt summary:
+Start and finish Phase 19 of the frontend: hotel search, details,
+multi-room reservations, checkout, My Hotel Reservations and reviews.
+How the output was used:
+Claude built hotel search with filters and sorting, the hotel page with
+rooms and paged reviews, room and guest selection with an all-or-nothing
+10-minute hold, reuse of the Phase 18 checkout, the reservation page
+with cancellation and refund status, and the review form. It added
+public reference-data endpoints and the traveler's own review to the
+reservation details in the backend. It tested a two-room stay, a failed
+hold that held neither room, a Stripe sandbox payment, cancellation and
+the review life cycle in the browser against a disposable database. The
+student reviewed the results.
+================================================
+
+================================================
+Date: 2026-12-09
+Student: MohamedShabrawy16003169
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ITN-01 to ITN-26 (Milestone 2, Phase 20)
+Prompt summary:
+Start and finish Phase 20 of the frontend: itineraries, budgeting,
+sharing, cloning and trip-based hotel and flight searches.
+How the output was used:
+Claude built My Trips, the trip planner (days, city groups, reordering,
+activities with images, daily budgets, intercity transport and converted
+totals), public search, the read-only public trip page and cloning, and
+the hotel and flight search links. It tested the flow with two travelers
+in the browser against a disposable database, including making the
+original private after cloning. The student reviewed the results and the
+proposed editor layout.
+================================================
+
+================================================
+Date: 2026-12-09
+Student: omarwael16004383
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: BLG-01 to BLG-12, GEN-09 (Milestone 2, Phase 21)
+Prompt summary:
+Build Phase 21 of the frontend: the community feed, post editor, My
+Posts, comments, likes, author pages and content reports.
+How the output was used:
+Claude built the feed and search, the post page with likes and comments,
+the editor with tags, draft/published status and images, My Posts, author
+pages and a reusable report button. It added a small backend endpoint so
+the page knows whether the reader already likes a post. It followed one
+story from draft to published, interaction from a second account and a
+report kept for the admin phase, against a disposable database. The
+student reviewed the results.
+================================================
+
+================================================
+Date: 2026-12-09
+Student: dodoMKE
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: FLT-01 to FLT-09, FLT-29, HTL-01 to HTL-10,
+HTL-22, ACC-14 (Milestone 2, Phase 22)
+Prompt summary:
+Build Phase 22 of the frontend: the airline and hotel moderator
+dashboards.
+How the output was used:
+Claude built the airline dashboard (profile, logo, baggage pricing,
+cancellation tiers, flights by status, flight creation, schedule and
+cabin editing, bookings, passenger CSV and flight cancellation) and the
+hotel dashboard (profile, photos, policies, rooms, availability and
+blocked dates, room calendar and reservations). It added backend
+endpoints so an airline moderator can list their own flights with seat
+counts. It tested both roles in the browser against a disposable
+database, including ownership checks. The student reviewed the results.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: omar-abdelhadi
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ACC-04, ACC-07a, ACC-12 to ACC-17, GEN-01,
+GEN-07, GEN-09, GEN-10 (Milestone 2, Phase 23)
+Prompt summary:
+Build Phase 23 of the frontend: administration, content moderation and
+notifications.
+How the output was used:
+Claude built the admin dashboard (account directory, moderator creation,
+suspension, password reset, airline and hotel creation and deactivation,
+the read-only booking directory, the reports queue, direct content
+moderation and the audit log) and the notifications page with an unread
+badge in the header. It tested every action in the browser against a
+disposable database, including forced password changes, hidden content
+visibility and provider removal from search. The student reviewed the
+results.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: kareemamursy2007
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: all mandatory requirements; GEN-03, GEN-11
+(Milestone 2, Phase 24)
+Prompt summary:
+Run Phase 24: integration, responsive design and full testing.
+How the output was used:
+Claude built a requirement table from every ID in the code, tests and
+test notes, ran the backend unit and API tests against a disposable
+database and the frontend build, and checked every page at phone, tablet
+and desktop widths. It fixed the header (signed-in users saw Sign in),
+two phone layout overflows, the confirm dialogs' default focus, and
+private API answers that browsers could cache (NestJS now sends
+Cache-Control: private, no-store, with a new API test). The student
+reviewed the results.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: ahmedsalahh06
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ACC-02, ACC-07, FLT-27, FLT-28, HTL-26, ITN-27,
+ITN-28, BLG-13, BON-01, BON-02 (optional; Milestone 2, Phase 25)
+Prompt summary:
+Run Phase 25: build the frontend for the optional features the backend
+already supports and verify each one.
+How the output was used:
+Claude added pages and panels for email verification, password reset,
+seat selection, flight changes (with Stripe payment of the difference),
+hotel review replies, trip booking links and PDF export, trips on blog
+posts, favourites and admin analytics. The verification email now links
+to the frontend page. Each feature was tested in the browser against a
+disposable database and Stripe test mode. The student reviewed the
+results.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: hamzamohamed-tech
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: release documentation (Milestone 2, Phase 26)
+Prompt summary:
+Finish the Phase 26 documentation without releasing to main or submitting.
+How the output was used:
+Claude updated the README with website setup, Stripe test mode and
+webhooks, a website demo walkthrough, frontend checks and links to every
+test note; corrected the frontend rendering table to match the built app;
+checked the example settings files and the full Git history for
+credentials; reviewed the PR history; and wrote a release checklist with
+the steps that wait for the team's go-ahead. The student reviewed the
+results.
+================================================
+
+2026-12-11 | Youssef Ashraf | Codex | ACC-10, GEN-02, GEN-04, GEN-12–GEN-17
+Prompt: Sync the project, check the nine gaps in the requirements matrix, fix what is missing and prepare the final release and ZIP.
+Use: Reconciled the mandatory rows, improved validation and keyboard navigation, kept the stay review route through sign-in and verified the release candidate.

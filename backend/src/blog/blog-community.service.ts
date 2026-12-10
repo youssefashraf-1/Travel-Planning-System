@@ -103,6 +103,17 @@ export class BlogCommunityService {
     });
   }
 
+  /** BLG-06: whether the signed-in user already likes a visible post. */
+  async likeStatus(user: UserDocument, postId: string): Promise<BlogLikeDto> {
+    const post = await this.visibility.publicPost(postId);
+    return {
+      liked: !!(await this.likes
+        .exists({ postId: post._id, userId: user._id })
+        .exec()),
+      likeCount: await this.likes.countDocuments({ postId: post._id }).exec(),
+    };
+  }
+
   async like(
     user: UserDocument,
     postId: string,

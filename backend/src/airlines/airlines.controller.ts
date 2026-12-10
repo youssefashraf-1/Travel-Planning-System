@@ -1,3 +1,9 @@
+import { AirlineFlightsService } from './airline-flights.service';
+import {
+  AirlineFlightDto,
+  AirlineFlightListDto,
+  AirlineFlightsQueryDto,
+} from './dto/airline-flights.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { UploadedFile, UseInterceptors } from '@nestjs/common';
 import {
@@ -20,6 +26,7 @@ import {
   Delete,
   Get,
   Param,
+  Query,
   Patch,
   Post,
   Put,
@@ -59,6 +66,7 @@ export class AirlinesController {
   constructor(
     private readonly airlines: AirlinesService,
     private readonly media: ProviderMediaService,
+    private readonly airlineFlights: AirlineFlightsService,
   ) {}
 
   @Post()
@@ -81,6 +89,44 @@ export class AirlinesController {
   @ApiNotFoundResponse()
   findById(@Param('id') id: string) {
     return this.airlines.findById(id);
+  }
+
+  @Get(':id/flights')
+  @UseGuards(JwtAuthGuard, ProviderOwnerGuard)
+  @ManagesProvider(ProviderType.AIRLINE)
+  @ApiCookieAuth()
+  @ApiUnauthorizedResponse()
+  @ApiForbiddenResponse()
+  @ApiOperation({
+    summary: "List my airline's flights (FLT-03, FLT-07)",
+    description:
+      'Assigned moderator only. Every status, 10 per page, with seats booked, held and left per cabin.',
+  })
+  @ApiOkResponse({ type: AirlineFlightListDto })
+  @ApiBadRequestResponse()
+  listFlights(
+    @Param('id') id: string,
+    @Query() query: AirlineFlightsQueryDto,
+  ): Promise<AirlineFlightListDto> {
+    return this.airlineFlights.list(id, query);
+  }
+
+  @Get(':id/flights/:flightId')
+  @UseGuards(JwtAuthGuard, ProviderOwnerGuard)
+  @ManagesProvider(ProviderType.AIRLINE)
+  @ApiCookieAuth()
+  @ApiUnauthorizedResponse()
+  @ApiForbiddenResponse()
+  @ApiOperation({
+    summary: "One of my airline's flights with seat counts (FLT-05)",
+  })
+  @ApiOkResponse({ type: AirlineFlightDto })
+  @ApiNotFoundResponse()
+  oneFlight(
+    @Param('id') id: string,
+    @Param('flightId') flightId: string,
+  ): Promise<AirlineFlightDto> {
+    return this.airlineFlights.one(id, flightId);
   }
 
   @Patch(':id')
