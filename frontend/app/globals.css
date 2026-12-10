@@ -44,7 +44,10 @@ dialog::backdrop { background: #0b223d80; }
 .consent { display: flex; align-items: center; gap: .65rem; }
 .consent input { width: 1.25rem; min-height: 1.25rem; accent-color: var(--blue); }
 .field-error { color: #9b2530; font-size: .95rem; }
-input[aria-invalid="true"] { border-color: #9b2530; }
+[aria-invalid="true"] { border-color: #9b2530; }
+.inline-validation { display: block; font-weight: 500; margin-top: .25rem; }
+.skip-link { position: fixed; z-index: 10; inset: .75rem auto auto .75rem; padding: .5rem 1rem; background: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 button:disabled { cursor: wait; opacity: .65; }
 
 .account-actions { display: flex; flex-wrap: wrap; gap: .75rem; }

@@ -73,7 +73,7 @@ export function ReviewPanel({ booking, onChanged }: { booking: HotelBooking; onC
       <fieldset className="rating-input">
         <legend>Rating</legend>
         {[1, 2, 3, 4, 5].map((value) => <label key={value} className="consent">
-          <input type="radio" name="rating" value={value} checked={rating === value} onChange={() => setRating(value)} />
+          <input type="radio" name="rating" required={value === 1} value={value} checked={rating === value} onChange={() => setRating(value)} />
           {value} {value === 1 ? "star" : "stars"}
         </label>)}
       </fieldset>

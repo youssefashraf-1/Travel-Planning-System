@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { apiRequest, errorMessages } from "../../../lib/auth";
 import { statusLabel } from "../../../lib/flight-booking";
 import type { HotelBookingList } from "../../../lib/hotels";
-import { loginPath } from "../../../lib/intent";
+import { actionPath, loginPath } from "../../../lib/intent";
 import { money } from "../../../lib/money";
 import { BookingKindTabs } from "../kind-tabs";
 
@@ -62,7 +62,7 @@ export function MyHotelReservations({ group, page }: { group: Group; page: numbe
           <span className={`badge status-${item.status}`}>{statusLabel[item.status]}</span>
           <span>{item.reference ? `Ref ${item.reference}` : "No reference yet"}</span>
           <strong>{money(item.totalMinorUnits, item.currency)}</strong>
-          <Link href={`/hotel-bookings/${item.id}${item.status === "completed" ? "#review" : ""}`}>
+          <Link href={item.status === "completed" ? actionPath("review-stay", item.id) : `/hotel-bookings/${item.id}`}>
             {item.status === "pending_payment" ? "Continue to payment" : item.status === "completed" ? "View and review" : "View details"}
           </Link>
         </div>

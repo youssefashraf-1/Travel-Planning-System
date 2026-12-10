@@ -10,13 +10,8 @@ import { BookingForm } from "./booking-form";
 import { HotelBookingForm } from "./hotel-booking-form";
 import { loginPath, type AccountAction } from "../../../lib/intent";
 
-const details: Record<Exclude<AccountAction, "book-flight" | "book-hotel" | "review-stay">, string> = {
-  "write-post": "Your post action was restored. The editor will be added in the community phase.",
-};
-
-export function ResumeAction({ action, title, path, id, flights, party, cabin, tooMany, hotel, stay }: {
+export function ResumeAction({ action, path, id, flights, party, cabin, tooMany, hotel, stay }: {
   action: AccountAction;
-  title: string;
   path: string;
   id?: string;
   flights?: FlightDetail[];
@@ -69,12 +64,5 @@ export function ResumeAction({ action, title, path, id, flights, party, cabin, t
     return <HotelBookingForm hotel={hotel} guests={stay.guests} rooms={stay.rooms} />;
   }
 
-  if (action === "review-stay" || action === "write-post") return <p className="notice" role="status">Opening…</p>;
-
-  return <section className="auth-panel">
-    <h1>{title}</h1>
-    <p>{details[action]}</p>
-    {id && <p className="muted">Selection ID {id}</p>}
-    <Link href="/account/traveler">Return to traveler home</Link>
-  </section>;
+  return <p className="notice" role="status">Opening…</p>;
 }

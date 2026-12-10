@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useTransition, type FormEvent } from "react";
+import { reportFieldError } from "../_components/form-validation";
 import { priceRange } from "../../lib/flight-search";
 import { hotelSearchDefaults, hotelSortOptions, stayError, today, type City, type Country, type HotelSearchValues } from "../../lib/hotels";
 
@@ -12,18 +13,23 @@ export function HotelSearchForm({ places, values = hotelSearchDefaults, action =
   action?: string;
 }) {
   const router = useRouter();
-  const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
 
   function check(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const value = (name: string) => String(data.get(name) ?? "").trim();
-    const issue = !value("where") ? "Choose a city or country."
-      : stayError(value("checkIn"), value("checkOut"), value("guests"), value("rooms"))
-        || priceRange(value("minPrice"), value("maxPrice")).error || "";
-    setError(issue);
-    if (issue) return;
+    const form = event.currentTarget;
+    if (!value("where")) return reportFieldError(form, "where", "Choose a city or country.");
+    const stay = stayError(value("checkIn"), value("checkOut"), value("guests"), value("rooms"));
+    if (stay) {
+      const field = value("checkOut") <= value("checkIn") ? "checkOut" : "rooms";
+      return reportFieldError(form, field, stay);
+    }
+    const prices = priceRange(value("minPrice"), value("maxPrice"));
+    if (prices.error) {
+      return reportFieldError(form, priceRange(value("minPrice"), "").error ? "minPrice" : "maxPrice", prices.error);
+    }
     const query = new URLSearchParams();
     for (const [key, item] of data) if (String(item)) query.set(key, String(item));
     startTransition(() => router.push(`${action}?${query}`));
@@ -55,6 +61,5 @@ export function HotelSearchForm({ places, values = hotelSearchDefaults, action =
     <button type="submit" disabled={!places || pending}>Search hotels</button>
     <p className="search-note muted">Price filters use each hotel&apos;s cheapest free room per night. A rating filter leaves out unrated hotels.</p>
     {pending && <p className="search-note" role="status">Searching hotels…</p>}
-    {error && <p className="search-error" role="alert">{error}</p>}
   </form>;
 }

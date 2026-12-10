@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { actionLabels, actionPath, isAccountAction, safeReturnPath } from "../../../lib/intent";
+import { actionPath, isAccountAction, safeReturnPath } from "../../../lib/intent";
 import { getBackend, type FlightDetail } from "../../../lib/backend";
 import type { HotelDetails } from "../../../lib/hotels";
 import { maxPassengers } from "../../../lib/flight-booking";
@@ -27,7 +27,7 @@ export default async function ContinuePage({ params, searchParams }: {
     : undefined;
   const count = (party ?? "1,0,0").split(",").map(Number);
   const tooMany = count.reduce((total, value) => total + value, 0) > maxPassengers;
-  return <ResumeAction action={action} title={actionLabels[action]} path={path} id={id} flights={flights}
+  return <ResumeAction action={action} path={path} id={id} flights={flights}
     party={tooMany ? undefined : count} cabin={cabin} tooMany={tooMany}
     hotel={hotel} stay={stay ? { guests: Number(stay.guests), rooms: Number(stay.rooms) } : undefined} />;
 }
