@@ -127,6 +127,17 @@ describe('/api/auth/me and /api/users/me (ACC-09, ACC-11, ACC-19, e2e)', () => {
       expect(response.body).not.toHaveProperty('passwordHash');
     });
 
+    it('tells browsers and shared caches not to store private answers', async () => {
+      const response = await request(server())
+        .get('/api/users/me')
+        .set('Cookie', cookies)
+        .expect(200);
+      expect(response.headers['cache-control']).toBe('private, no-store');
+
+      const guest = await request(server()).get('/api/countries').expect(200);
+      expect(guest.headers['cache-control']).toBeUndefined();
+    });
+
     it('returns 401 when not logged in', async () => {
       await request(server()).get('/api/users/me').expect(401);
     });

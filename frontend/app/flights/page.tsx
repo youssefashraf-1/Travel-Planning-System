@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { getBackend, listAirports, type Airport, type Flight, type Page } from "../../lib/backend";
 import { cabinOptions, isCalendarDate, passengerError, priceRange, searchDefaults, sortOptions, type SearchValues } from "../../lib/flight-search";
 import { FlightResults } from "./flight-results";
 import { SearchForm } from "./search-form";
+
+export const metadata: Metadata = { title: "Flights · Atlas", description: "Search flights by route and date, with local departure and arrival times." };
 
 type Params = Record<string, string | string[] | undefined>;
 

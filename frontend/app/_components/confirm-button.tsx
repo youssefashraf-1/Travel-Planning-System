@@ -12,6 +12,7 @@ export function ConfirmButton({ label, title, message, confirmLabel = "Yes, dele
   className?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -29,14 +30,14 @@ export function ConfirmButton({ label, title, message, confirmLabel = "Yes, dele
   }
 
   return <>
-    <button type="button" className={className} onClick={() => { setError(""); dialog.current?.showModal(); }}>{label}</button>
+    <button type="button" className={className} onClick={() => { setError(""); dialog.current?.showModal(); cancel.current?.focus(); }}>{label}</button>
     <dialog ref={dialog} aria-label={title}>
       <h2>{title}</h2>
       <p>{message}</p>
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="account-actions">
         <button type="button" className="danger-button" onClick={confirm} disabled={busy}>{busy ? "Working…" : confirmLabel}</button>
-        <button type="button" onClick={() => dialog.current?.close()} disabled={busy}>Cancel</button>
+        <button type="button" ref={cancel} onClick={() => dialog.current?.close()} disabled={busy}>Cancel</button>
       </div>
     </dialog>
   </>;

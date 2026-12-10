@@ -6,7 +6,10 @@ import {
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
-import { ACCESS_TOKEN_COOKIE } from '../auth/auth.constants';
+import {
+  ACCESS_TOKEN_COOKIE,
+  REFRESH_TOKEN_COOKIE,
+} from '../auth/auth.constants';
 import {
   UPLOADS_URL_PREFIX,
   uploadsDirectory,
@@ -41,6 +44,32 @@ export function configureApp(app: INestApplication): void {
 
   // Reads the HttpOnly login cookie on incoming requests.
   app.use(cookieParser());
+
+  // Private answers must never be stored by a browser or shared cache:
+  // anything sent with a login cookie, every auth call and every change.
+  // Public reads by guests stay cacheable.
+  app.use(
+    (
+      req: { method: string; url: string; cookies?: Record<string, string> },
+      res: { setHeader(name: string, value: string): void },
+      next: () => void,
+    ) => {
+      const signedIn = !!(
+        req.cookies?.[ACCESS_TOKEN_COOKIE] ||
+        req.cookies?.[REFRESH_TOKEN_COOKIE]
+      );
+      if (
+        req.url.startsWith(`/${API_PREFIX}/`) &&
+        (signedIn ||
+          req.url.startsWith(`/${API_PREFIX}/auth/`) ||
+          !['GET', 'HEAD'].includes(req.method))
+      ) {
+        res.setHeader('Cache-Control', 'private, no-store');
+        res.setHeader('Vary', 'Cookie');
+      }
+      next();
+    },
+  );
 
   app.setGlobalPrefix(API_PREFIX, {
     // Keep the existing GET / health response outside the API prefix.
