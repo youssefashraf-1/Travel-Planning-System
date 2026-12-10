@@ -2,10 +2,10 @@
 
 GIU Software Project I (Winter 2026). A travel platform with flight and hotel booking, Stripe payments, itineraries with budgets, and a community blog.
 
-| Milestone                   | Scope                                                               | Deadline    |
-| --------------------------- | ------------------------------------------------------------------- | ----------- |
-| **1: Backend and API**      | NestJS backend, MongoDB Atlas, Swagger documentation (this release) | 20 Nov 2026 |
-| 2: Frontend and integration | Next.js frontend in `frontend/`                                     | 11 Dec 2026 |
+| Milestone                       | Scope                                                                    | Deadline    |
+| ------------------------------- | ------------------------------------------------------------------------ | ----------- |
+| 1: Backend and API              | NestJS backend, MongoDB Atlas, Swagger documentation                     | 20 Nov 2026 |
+| **2: Frontend and integration** | Next.js frontend in `frontend/`, connected to the backend (this release) | 11 Dec 2026 |
 
 The official requirements workbook (IDs such as `FLT-22`) is the source of truth. Swagger summaries name the requirement each endpoint covers.
 
@@ -16,16 +16,19 @@ The official requirements workbook (IDs such as `FLT-22`) is the source of truth
 3. [Environment variables](#environment-variables)
 4. [Seeding the database](#seeding-the-database)
 5. [Running and using Swagger](#running-and-using-swagger)
-6. [Demonstration walkthrough](#demonstration-walkthrough)
-7. [API overview](#api-overview)
-8. [API conventions](#api-conventions)
-9. [Testing](#testing)
-10. [Security](#security)
-11. [Team workflow](#team-workflow)
-12. [Further documentation](#further-documentation)
+6. [Running the website](#running-the-website)
+7. [Stripe in test mode](#stripe-in-test-mode)
+8. [Demonstration walkthrough](#demonstration-walkthrough)
+9. [API overview](#api-overview)
+10. [API conventions](#api-conventions)
+11. [Testing](#testing)
+12. [Security](#security)
+13. [Team workflow](#team-workflow)
+14. [Further documentation](#further-documentation)
 
 ## Stack and structure
 
+- **Next.js 16 + React 19** (App Router, plain CSS) for the website in `frontend/`, with **Stripe Elements** for card entry. The browser talks only to the Next.js origin, which forwards an allowlist of `/api` routes to NestJS, so the login cookies stay same-origin.
 - **NestJS 12 + TypeScript** for modules, controllers, services, DTO validation (class-validator) and Swagger (`@nestjs/swagger`).
 - **MongoDB Atlas + Mongoose 9**: one shared team database. Bookings and inventory use **transactions**, so the database must be a replica set; Atlas always is.
 - **Stripe** (test mode) for payments and refunds. **FXRatesAPI** for itinerary currency conversion.
@@ -47,7 +50,12 @@ Travel-Planning-System/
 │   ├── test/                        # end-to-end tests (real HTTP + MongoDB)
 │   └── .env.example                 # every setting, without secrets
 ├── docs/                            # data model, authorization and per-phase notes
-├── frontend/                        # Milestone 2
+├── frontend/
+│   ├── app/                         # pages (App Router): search, bookings, trips, community,
+│   │                                # moderator dashboards (manage/), admin/, notifications/
+│   ├── lib/                         # API helpers, money and date formatting, types
+│   ├── next.config.mjs              # the /api routes forwarded to NestJS
+│   └── .env.example                 # BACKEND_URL and the Stripe publishable key
 └── AI_PROMPTS.txt                   # AI assistance log
 ```
 
@@ -57,10 +65,11 @@ Each feature folder keeps its module, controllers, services, DTOs, schemas and u
 
 **Requirements:**
 
-- Node.js 22 or newer (developed on Node 24) and npm.
+- Node.js 22 or newer (developed on Node 24) and npm. Next.js 16 needs Node 20.9 or newer.
 - Access to the team's MongoDB Atlas database.
 - A Stripe account in test mode (a "sandbox").
 - Docker, only for running the end-to-end tests.
+- The [Stripe CLI](https://docs.stripe.com/stripe-cli), only to forward payment webhooks locally (optional).
 
 ```bash
 cd backend
@@ -68,7 +77,7 @@ npm ci
 cp .env.example .env
 ```
 
-Fill in `backend/.env` as described below, seed the database once, then start the server.
+Fill in `backend/.env` as described below, seed the database once, then start the server. The website setup is in [Running the website](#running-the-website).
 
 ## Environment variables
 
@@ -86,7 +95,7 @@ All settings live in `backend/.env`, which Git ignores. `backend/.env.example` l
 | `UPLOADS_DIR`                                                   | optional         | Where uploaded images are stored (default `backend/uploads`, ignored by Git). They are served at `/uploads/...`.                                                                                                                |
 | `MONGODB_TEST_URI`                                              | for e2e tests    | A **disposable local** database whose name contains `test`. The tests refuse to run otherwise.                                                                                                                                  |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | optional         | Sends verification and password-reset emails (bonus ACC-02, ACC-07). Use a test inbox such as [Ethereal](https://ethereal.email) in development. Without `SMTP_HOST`, emails and their links are printed in the server console. |
-| `API_PUBLIC_URL`, `FRONTEND_URL`                                | optional         | Base URLs used in emailed links. Defaults are `http://localhost:<PORT>` and `http://localhost:3001`.                                                                                                                            |
+| `FRONTEND_URL`                                                  | optional         | The website address used in emailed links (`/verify-email`, `/reset-password`). Defaults to `http://localhost:3001`. (`API_PUBLIC_URL` is no longer used for links.)                                                            |
 | `OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`                         | optional         | NestJS Observe monitoring.                                                                                                                                                                                                      |
 
 ## Seeding the database
@@ -100,7 +109,7 @@ npm run seed:demo        # optional: 2 airlines, 30 flights (2–6 weeks ahead) 
 ```
 
 - **`seed:reference`** loads the official reference datasets with their original identifiers, which the final evaluation uses.
-- **`seed:demo`** creates no user accounts. Create airline and hotel moderators through Swagger as the admin. Re-run it before a demo so flights stay in the future.
+- **`seed:demo`** creates no user accounts. Create airline and hotel moderators as the admin (website **Admin → Accounts**, or Swagger). Re-run it before a demo so flights stay in the future.
 
 ## Running and using Swagger
 
@@ -118,9 +127,59 @@ npm run build && npm run start:prod
 2. Call `POST /api/auth/logout` to switch user.
 3. Accounts created by an admin (moderators, and password resets) must call `PATCH /api/auth/change-password` first. Until then, other routes return 403.
 
+## Running the website
+
+Start NestJS first (above), then in a second terminal:
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local   # then fill in the two values below
+npm run dev                  # http://localhost:3001
+```
+
+| `frontend/.env.local`                | Purpose                                                                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `BACKEND_URL`                        | Server-only NestJS origin, default `http://127.0.0.1:3000`. Change it if NestJS runs on another port.                          |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | The Stripe **publishable** test key (`pk_test_…`). Never the secret key: every `NEXT_PUBLIC_` value is visible in the browser. |
+
+For a production build: `npm run build && npm run start` (also port 3001). Open the site at `http://localhost:3001`, not `127.0.0.1`, so the login cookies match. How each kind of page is rendered, and why, is in the [frontend README](frontend/README.md#rendering-plan).
+
+**Roles:** visitors register as travelers. The seeded admin signs in at `/login` and creates airline and hotel moderators in **Admin → Accounts**; a moderator changes the temporary password on first sign-in and then opens their dashboard from **My account**.
+
+## Stripe in test mode
+
+1. In the Stripe dashboard, switch to test mode (a sandbox) and copy the **secret** key into `backend/.env` (`STRIPE_SECRET_KEY`) and the **publishable** key into `frontend/.env.local`.
+2. Optional, for instant confirmations and refund updates: forward webhooks to NestJS and copy the printed `whsec_…` into `STRIPE_WEBHOOK_SECRET`, then restart NestJS:
+
+   ```bash
+   stripe login
+   stripe listen --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,payment_intent.processing,refund.created,refund.updated,refund.failed --forward-to localhost:3000/api/payments/webhook
+   ```
+
+   Without webhooks, NestJS still confirms a payment by asking Stripe when the checkout page checks its status.
+
+3. Test cards: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` is declined; any future expiry and any CVC. No real money moves.
+
+**Exchange rates:** itinerary budgets convert currencies with FXRatesAPI through the backend, cached once a day with a stored fallback. No key is needed (`FXRATES_API_KEY` is optional).
+
 ## Demonstration walkthrough
 
-With the reference data, admin and demo data seeded:
+**On the website** (`http://localhost:3001`), with the reference data, admin and demo data seeded:
+
+1. **Guest:** search flights CAI → DXB on a demo date and hotels in Cairo; open a hotel, a shared trip under **Explore trips** and a post under **Community**.
+2. **Admin:** sign in, open **Admin → Accounts** and create a hotel moderator for _Nile View Hotel_ and an airline moderator for _Nile Air_.
+3. **Traveler:** register and sign in (with SMTP off, the verification link is printed in the NestJS console).
+   1. Book a flight: choose passengers and bags, review, hold the seats (10 minutes), accept the policies and pay with `4242 4242 4242 4242`. The booking page shows the reference, the e-ticket, seat selection and the flight-change panel.
+   2. Cancel it from the booking page and watch the refund status; check **Notifications**.
+   3. Book a hotel stay the same way; after a completed stay, write a review.
+   4. Plan a trip under **My trips**: days, activities with images, budgets and transport; link a booking; make it public; download the PDF.
+   5. Write a post in **Community**, attach the trip, like and comment from a second account and report it.
+4. **Hotel moderator:** change the temporary password, then use the dashboard tabs (profile and photos, rooms and availability, room calendar, reservations, reviews and replies).
+5. **Airline moderator:** edit the airline, create a flight with cabins, view bookings, export the passenger CSV, and cancel a flight (every booking is refunded and notified).
+6. **Admin moderation:** **Reports and content** (hide the reported post), **Airlines and hotels** (deactivate and reactivate a hotel), **Bookings**, **Audit log** and **Analytics**.
+
+**Through Swagger** (`/api/docs`), the same flows use these calls:
 
 1. **Admin** (`POST /api/auth/login` with the seeded admin):
    1. `GET /api/admin/accounts`.
@@ -191,7 +250,16 @@ The blog was first built under `/api/blog/...`. Those addresses still work, but 
 
 ## Testing
 
-Run from `backend/`:
+**Frontend**, from `frontend/`:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+Browser checks for every page and role, with observed results, are in the phase test notes (see [Further documentation](#further-documentation)); [phase 24](docs/testing/phase24-integration-verification.md) covers phone, tablet and desktop layouts, keyboard use and privacy.
+
+**Backend**, from `backend/`:
 
 ```bash
 npm run build
@@ -205,7 +273,7 @@ End-to-end tests send real HTTP requests to the app and create and delete record
 ```bash
 docker run -d --rm --name tps-e2e-mongo -p 127.0.0.1:27018:27018 mongo:8.0 mongod --replSet tps-test --bind_ip_all --port 27018
 docker exec tps-e2e-mongo mongosh --port 27018 --eval 'rs.initiate({_id:"tps-test",members:[{_id:0,host:"localhost:27018"}]})'
-MONGODB_TEST_URI=mongodb://127.0.0.1:27018/travel_planning_system_test npm run test:e2e -- --runInBand
+MONGODB_TEST_URI='mongodb://127.0.0.1:27018/travel_planning_system_test?replicaSet=tps-test&directConnection=true' npm run test:e2e -- --runInBand
 docker stop tps-e2e-mongo
 ```
 
@@ -219,6 +287,8 @@ The tests cover invalid input, 401, 403 by role and provider, ownership (404), c
 - **Validation:** every rule is enforced on the server (GEN-13). Unknown fields are rejected.
 - **Payments:** card details never reach the backend. Only the Stripe PaymentIntent id, amount, currency and status are stored. Webhooks are signature-checked.
 - **Uploads:** checked by file content, size-limited, and served with `X-Content-Type-Options: nosniff`.
+- **Caching:** answers to signed-in requests, auth calls and changes carry `Cache-Control: private, no-store`, so browsers and shared caches never keep private data. Private pages are marked `noindex`.
+- **Frontend secrets:** only the Stripe publishable key reaches the browser; `BACKEND_URL` is server-only.
 
 ## Team workflow
 
@@ -231,4 +301,7 @@ The tests cover invalid input, 401, 403 by role and provider, ownership (404), c
 - [Authorization rules](docs/authorization.md): roles, moderator ownership, owner-only records.
 - [Database design](docs/requirements/database-design.md) and the data-model notes in `docs/requirements/`.
 - [Bonus features](docs/requirements/bonus-features.md).
-- Per-phase notes with the rules and contracts each phase follows: phases [5](docs/requirements/phase5-progress.md), [6](docs/requirements/phase6-progress.md), [7](docs/requirements/phase7-progress.md), [8](docs/requirements/phase8-progress.md), [9](docs/requirements/phase9-progress.md), [10](docs/requirements/phase10-progress.md), [11](docs/requirements/phase11-progress.md), [12](docs/requirements/phase12-progress.md) and [13](docs/requirements/phase13-progress.md).
+- [Frontend README](frontend/README.md): rendering plan, authentication flow and what each page does.
+- [Requirement matrix](docs/testing/phase24-requirements-matrix.md): every requirement ID with its role, pages, automated tests and browser evidence.
+- Browser test notes for Milestone 2: phases [15](docs/testing/phase15-auth-verification.md), [16](docs/testing/phase16-flight-search-verification.md), [17](docs/testing/phase17-flight-review-verification.md), [18](docs/testing/phase18-checkout-verification.md), [19](docs/testing/phase19-hotel-verification.md), [20](docs/testing/phase20-itinerary-verification.md), [21](docs/testing/phase21-community-verification.md), [22](docs/testing/phase22-moderator-verification.md), [23](docs/testing/phase23-admin-verification.md), [24](docs/testing/phase24-integration-verification.md) and [25](docs/testing/phase25-bonus-verification.md).
+- Milestone 1 per-phase notes with the rules and contracts each phase follows: phases [5](docs/requirements/phase5-progress.md), [6](docs/requirements/phase6-progress.md), [7](docs/requirements/phase7-progress.md), [8](docs/requirements/phase8-progress.md), [9](docs/requirements/phase9-progress.md), [10](docs/requirements/phase10-progress.md), [11](docs/requirements/phase11-progress.md), [12](docs/requirements/phase12-progress.md) and [13](docs/requirements/phase13-progress.md).
