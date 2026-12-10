@@ -1,6 +1,6 @@
 AI ASSISTANCE LOG
 
-This log records material assistance from Codex for the work described below.
+This log records material assistance from AI tools (OpenAI Codex and Claude Code) for the work described below.
 Contributors record their other uses of AI separately.
 
 ================================================
@@ -851,5 +851,22 @@ hotel review replies, trip booking links and PDF export, trips on blog
 posts, favourites and admin analytics. The verification email now links
 to the frontend page. Each feature was tested in the browser against a
 disposable database and Stripe test mode. The student reviewed the
+results.
+================================================
+
+================================================
+Date: 2026-12-10
+Student: hamzamohamed-tech
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: release documentation (Milestone 2, Phase 26)
+Prompt summary:
+Finish the Phase 26 documentation without releasing to main or submitting.
+How the output was used:
+Claude updated the README with website setup, Stripe test mode and
+webhooks, a website demo walkthrough, frontend checks and links to every
+test note; corrected the frontend rendering table to match the built app;
+checked the example settings files and the full Git history for
+credentials; reviewed the PR history; and wrote a release checklist with
+the steps that wait for the team's go-ahead. The student reviewed the
 results.
 ================================================

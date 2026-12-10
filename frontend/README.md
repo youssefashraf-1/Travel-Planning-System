@@ -1,6 +1,6 @@
 # Atlas frontend
 
-Run NestJS first on port 3000 with the setup in the repository README. Then run these commands from this directory.
+Run NestJS first on port 3000 with the setup in the [repository README](../README.md#running-the-website). Then run these commands from this directory.
 
 ```sh
 npm ci
@@ -18,11 +18,10 @@ Home shows real airport codes from NestJS. Flights searches one-way or round-tri
 
 | Page family | Rendering | Reason |
 |---|---|---|
-| Home and flight results | Dynamic server rendering today | Home shows current reference data. Search reads current availability and prices from NestJS. |
-| Public posts, author pages and public itineraries | Static or revalidated server rendering when safe | Public pages can be cached. Invalidate on edit, visibility change or moderation. Keep pages dynamic until invalidation is reliable. |
-| Public search and hotel/flight availability | Dynamic server rendering | Filters, dates and availability change with each request. |
-| Profiles, private trips, bookings, checkout and role dashboards | Dynamic server rendering with server-side session checks | Each request needs current, user-specific data. Never put it in a shared cache. |
-| Dialogs, editors, payment controls and other interactive UI | Client components inside server-rendered pages | Keep browser state and event handlers local. NestJS validates and persists consequential changes. |
+| Home, flight and hotel search, hotel details | Dynamic server rendering (`cache: "no-store"` reads from NestJS) | Availability, seats and prices change with every request, so search results are always fresh. |
+| Public posts, author pages, community feed and shared trips | Dynamic server rendering, with page titles and descriptions | Edits, unpublishing, hiding and making a trip private must disappear at once. A cached copy could show removed content, so these pages are not cached. Hidden or private items answer 404 and are marked `noindex`. |
+| Account homes, bookings, checkout, trip planner, post editor, favourites, notifications, moderator and admin dashboards | Server-rendered shell; the data is loaded in the browser through the same-origin `/api` routes with the HttpOnly session cookie | The data belongs to one user. It is never rendered on the server or cached: NestJS answers signed-in requests with `Cache-Control: private, no-store`, and each page checks the role and sends other users home or to sign in. |
+| Dialogs, editors, seat maps, payment controls | Client components | Browser state and event handlers stay local. NestJS validates and saves every change. |
 
 The browser receives rendered public data. Private account requests use the same-origin authentication flow below.
 
@@ -34,7 +33,7 @@ Next.js forwards the authentication routes under `/api/auth` and the signed-in p
 
 The account home supports profile updates, password changes and deactivation. A temporary-password account sees the password-change form first. NestJS blocks deactivation while confirmed bookings are still upcoming.
 
-Guest actions use allowlisted local destinations. The sign-in and registration flow preserves booking and review selections and the post action. The protected handoff page restores that intent. The flight action opens passenger and baggage entry. The hotel, review and post forms will attach to their destinations in their respective phases.
+Guest actions use allowlisted local destinations. The sign-in and registration flow preserves booking and review selections and the post action. The protected handoff page restores that intent. The flight action opens passenger and baggage entry. The hotel, review and post forms attach to their destinations after sign-in.
 
 ## Flight booking review
 
