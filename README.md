@@ -129,6 +129,9 @@ npm run build && npm run start:prod
 
 ## Running the website
 
+**Quick start in VS Code:** open the project folder, then **Terminal → Run Task…** (or `Cmd/Ctrl+Shift+B`) and choose **Run whole project**. It starts NestJS on port 3000 and Next.js on port 3001 side by side. The same menu has **Install dependencies** and **Seed database**. Both `.env` files must be filled in first.
+
+
 Start NestJS first (above), then in a second terminal:
 
 ```bash

@@ -1,0 +1,46 @@
+{
+  // Terminal → Run Task… → "Run whole project" starts NestJS (3000) and
+  // Next.js (3001) side by side. Fill in backend/.env and
+  // frontend/.env.local first (see README → Setup).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "npm ci --prefix backend && npm ci --prefix frontend",
+      "problemMatcher": []
+    },
+    {
+      "label": "Seed database",
+      "type": "shell",
+      "command": "npm run seed:reference && npm run seed:admin && npm run seed:demo",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend (NestJS :3000)",
+      "type": "shell",
+      "command": "npm run start:dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "app", "panel": "dedicated" }
+    },
+    {
+      "label": "Frontend (Next.js :3001)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "app", "panel": "dedicated" }
+    },
+    {
+      "label": "Run whole project",
+      "dependsOn": ["Backend (NestJS :3000)", "Frontend (Next.js :3001)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
