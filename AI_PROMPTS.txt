@@ -926,3 +926,24 @@ Secure flag only for plain HTTP to localhost (HTTPS and real hosts keep it),
 added end-to-end tests for both cases, and confirmed the cookies through the
 website proxy. The student reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-11
+Student: Youssef Ashraf
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: Final evaluation Seed List (all modules), ITN-18 (FX)
+Prompt summary:
+Gave Claude the final-evaluation student pack and asked it to prepare the
+Seed List: a seed script that takes the evaluation date, a reset script,
+and confirmed bookings paid with real Stripe test payments.
+How the output was used:
+Claude wrote backend/src/evaluation: seed:evaluation (every Seed List row,
+created through the real API with dates relative to D and Stripe test
+payments), evaluation:reapply (U4 lock, F5 hold, U2 inactive session),
+evaluation:check (the "Ready?" column) and evaluation:reset, plus test
+images and a guide in backend/evaluation/README.md. It added an optional
+FXRATES_API_URL override for the FX failure test and flagged that Luxor is
+not in the official reference sheet. It ran every script on a disposable
+local database in both Luxor and Dubai modes. The student reviewed the
+results.
+================================================
