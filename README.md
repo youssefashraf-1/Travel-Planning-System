@@ -298,7 +298,6 @@ The tests cover invalid input, 401, 403 by role and provider, ownership (404), c
 
 ## Further documentation
 
-- [Authorization rules](docs/authorization.md): roles, moderator ownership, owner-only records.
 - [Database design](docs/requirements/database-design.md) and the data-model notes in `docs/requirements/`.
 - [Bonus features](docs/requirements/bonus-features.md).
 - [Frontend README](frontend/README.md): rendering plan, authentication flow and what each page does.

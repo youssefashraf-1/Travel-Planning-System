@@ -14,8 +14,14 @@ export function LikeButton({ postId, initialCount }: { postId: string; initialCo
 
   useEffect(() => {
     let active = true;
-    // Guests get 401 here and simply see the count.
+    // Guests get 401 here; the page is cached (ISR), so they read the current
+    // count from the post itself.
     apiRequest(`/api/posts/${postId}/like`).then(async (response) => {
+      if (response.status === 401) {
+        const post = await fetch(`/api/posts/${postId}`, { cache: "no-store" });
+        if (post.ok && active) setCount((await post.json()).likeCount);
+        return;
+      }
       if (!response.ok || !active) return;
       const state: { liked: boolean; likeCount: number } = await response.json();
       if (active) { setLiked(state.liked); setCount(state.likeCount); }

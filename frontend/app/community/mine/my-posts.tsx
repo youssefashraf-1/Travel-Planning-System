@@ -7,6 +7,7 @@ import { apiRequest, errorMessages } from "../../../lib/auth";
 import { postDate, type PostList } from "../../../lib/blog";
 import { loginPath } from "../../../lib/intent";
 import { ConfirmButton } from "../../_components/confirm-button";
+import { refreshPublicPost } from "../../_actions/revalidate-post";
 
 /** BLG-03, BLG-04: the author's posts, drafts included, with edit and delete. */
 export function MyPosts({ page }: { page: number }) {
@@ -41,6 +42,7 @@ export function MyPosts({ page }: { page: number }) {
           onConfirm={async () => {
             const response = await apiRequest(`/api/posts/${post.id}`, "DELETE", { confirm: true });
             if (!response.ok) throw new Error((await errorMessages(response)).join(" ") || "Could not delete the post.");
+            await refreshPublicPost(post.id);
             await load();
           }} />
       </div>

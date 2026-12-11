@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiRequest, errorMessages } from "../../lib/auth";
 import type { PostDetails } from "../../lib/blog";
+import { refreshPublicPost } from "../_actions/revalidate-post";
 
 type TripItem = { id: string; title: string; dayCount: number; visibility: string };
 
@@ -36,6 +37,7 @@ export function PostTrip({ post, onPost }: { post: PostDetails; onPost: (post: P
       if (!response.ok) throw new Error((await errorMessages(response)).join(" ") || "Could not update the trip.");
       const saved: PostDetails = await response.json();
       onPost(saved);
+      await refreshPublicPost(post.id);
       setChoice(saved.itinerary?.id ?? "");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not update the trip.");

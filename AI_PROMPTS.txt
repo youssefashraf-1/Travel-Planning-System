@@ -874,3 +874,23 @@ results.
 2026-12-11 | Youssef Ashraf | Codex | ACC-10, GEN-02, GEN-04, GEN-12–GEN-17
 Prompt: Sync the project, check the nine gaps in the requirements matrix, fix what is missing and prepare the final release and ZIP.
 Use: Reconciled the mandatory rows, improved validation and keyboard navigation, kept the stay review route through sign-in and verified the release candidate.
+
+================================================
+Date: 2026-12-11
+Student: Youssef Ashraf
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: BLG-02, GEN-11 (Section 9 rendering plan), release check
+Prompt summary:
+Test the whole project against the project description before merging into
+main, report anything missing or needing edits, and fix it without exposing
+any .env file.
+How the output was used:
+Claude ran the backend build, lint, unit and end-to-end tests and the
+frontend typecheck and build, compared every endpoint in Section 8 with the
+mapped routes, and checked the reference data against the official sheet.
+It then made the published blog post page use ISR with on-demand
+revalidation after edits, deletes and admin moderation, made likes and
+comments refresh in the browser, removed a README link to a private file,
+and fixed a lint warning. The change was tested in the browser against a
+disposable local database. The student reviewed the results.
+================================================
