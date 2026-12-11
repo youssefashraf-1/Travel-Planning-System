@@ -30,7 +30,7 @@ The browser receives rendered public data. Private account requests use the same
 
 Open `/register` to create a traveler, then sign in at `/login`. Role homes are under `/account/traveler`, `/account/admin`, `/account/airline` and `/account/hotel`. These homes show the current account and sign-out action.
 
-Next.js forwards the authentication routes under `/api/auth` and the signed-in profile route `/api/users/me` to NestJS. The browser uses same-origin requests and NestJS sets both cookies as HttpOnly, Secure and SameSite=Strict. Use `http://localhost:3001` for local browser testing and HTTPS when deployed. The frontend requests a session renewal when the access cookie expires and displays the sign-in page when NestJS rejects the session. It uses no polling, so leaving the page open does not extend the inactivity limit.
+Next.js forwards the authentication routes under `/api/auth` and the signed-in profile route `/api/users/me` to NestJS. The browser uses same-origin requests and NestJS sets both cookies as HttpOnly, Secure and SameSite=Strict. On plain `http://localhost` only, the Secure flag is left out, because Safari refuses Secure cookies there and sign-in would not stick; every HTTPS or real host still gets Secure. Use `http://localhost:3001` for local browser testing and HTTPS when deployed. The frontend requests a session renewal when the access cookie expires and displays the sign-in page when NestJS rejects the session. It uses no polling, so leaving the page open does not extend the inactivity limit.
 
 The account home supports profile updates, password changes and deactivation. A temporary-password account sees the password-change form first. NestJS blocks deactivation while confirmed bookings are still upcoming.
 
