@@ -129,6 +129,9 @@ npm run build && npm run start:prod
 
 ## Running the website
 
+**Quick start in VS Code:** open the project folder, then **Terminal → Run Task…** (or `Cmd/Ctrl+Shift+B`) and choose **Run whole project**. It starts NestJS on port 3000 and Next.js on port 3001 side by side. The same menu has **Install dependencies** and **Seed database**. Both `.env` files must be filled in first.
+
+
 Start NestJS first (above), then in a second terminal:
 
 ```bash
@@ -298,7 +301,6 @@ The tests cover invalid input, 401, 403 by role and provider, ownership (404), c
 
 ## Further documentation
 
-- [Authorization rules](docs/authorization.md): roles, moderator ownership, owner-only records.
 - [Database design](docs/requirements/database-design.md) and the data-model notes in `docs/requirements/`.
 - [Bonus features](docs/requirements/bonus-features.md).
 - [Frontend README](frontend/README.md): rendering plan, authentication flow and what each page does.

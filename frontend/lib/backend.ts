@@ -45,10 +45,16 @@ export class BackendHttpError extends Error {
   }
 }
 
-export async function getBackend<T>(path: string, query = new URLSearchParams()): Promise<T> {
+/**
+ * Server-side read from NestJS. Reads are fresh by default; public pages that
+ * use ISR pass `revalidate` (seconds) so the response is cached and refreshed
+ * in the background.
+ */
+export async function getBackend<T>(path: string, query = new URLSearchParams(), options: { revalidate?: number } = {}): Promise<T> {
   const url = new URL(path, process.env.BACKEND_URL ?? "http://127.0.0.1:3000");
   url.search = query.toString();
-  const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+  const caching: RequestInit = options.revalidate ? { next: { revalidate: options.revalidate } } : { cache: "no-store" };
+  const response = await fetch(url, { ...caching, signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new BackendHttpError(response.status);
   return response.json() as Promise<T>;
 }
