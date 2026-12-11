@@ -393,7 +393,9 @@ describe('Flight changes and seat selection (FLT-27, FLT-28, e2e)', () => {
           seat: '22D',
         }),
       ]);
-      expect(results.map((r) => r.status).sort()).toEqual([200, 409]);
+      expect(results.map((r) => r.status).sort((a, b) => a - b)).toEqual([
+        200, 409,
+      ]);
       expect(
         await models.seats.countDocuments({
           cabinInventoryId: (await cabin('F1'))!._id,

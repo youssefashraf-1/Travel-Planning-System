@@ -7,7 +7,21 @@ import { ReportButton } from "../../../_components/report-button";
 import { Comments } from "./comments";
 import { LikeButton } from "./like-button";
 
-const load = (id: string) => getBackend<PostDetails>(`/api/posts/${id}`);
+/**
+ * BLG-02, rendering plan: a published post is the same for every reader, so it
+ * uses ISR. Pages are built on first visit, cached, and refreshed at most every
+ * REVALIDATE seconds; edits, deletes and moderation made through this site also
+ * clear the cached copy at once (app/_actions/revalidate-post.ts). Likes and
+ * comments are client components that read fresh data in the browser.
+ */
+export const revalidate = 60;
+
+/** No posts are built at deploy time; each one is generated on first request. */
+export async function generateStaticParams() {
+  return [];
+}
+
+const load = (id: string) => getBackend<PostDetails>(`/api/posts/${id}`, undefined, { revalidate });
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -24,7 +38,9 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
     post = await load(id);
   } catch (error) {
     if (error instanceof BackendHttpError && error.status === 404) notFound();
-    return <p className="notice" role="alert">This post could not be loaded. Try again in a moment.</p>;
+    // Throw instead of rendering a notice, so an outage is never cached:
+    // readers keep the last good copy, or see error.tsx with a retry.
+    throw error;
   }
   return <article className="booking-panel post">
     <p className="eyebrow"><Link href="/community">Community</Link></p>

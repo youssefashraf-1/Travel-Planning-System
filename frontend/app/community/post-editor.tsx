@@ -9,6 +9,7 @@ import { loginPath } from "../../lib/intent";
 import { PostTrip } from "./post-trip";
 import { reportFieldError } from "../_components/form-validation";
 import { ConfirmButton } from "../_components/confirm-button";
+import { refreshPublicPost } from "../_actions/revalidate-post";
 
 const MAX_IMAGES = 5;
 
@@ -65,6 +66,7 @@ export function PostEditor({ id }: { id?: string }) {
       if (response.status === 401) return router.replace(loginPath(returnTo, true));
       if (!response.ok) throw new Error((await errorMessages(response)).join(" "));
       const saved: PostDetails = await response.json();
+      if (id) await refreshPublicPost(id);
       if (!id) return router.replace(`/community/edit/${saved.id}?created=1`);
       setPost(saved);
       setNotice(saved.status === "published" ? "Saved and published." : "Saved as a draft. Only you can see it.");
@@ -87,6 +89,7 @@ export function PostEditor({ id }: { id?: string }) {
       const response = await withRenewal(() => fetch(`/api/posts/${id}/images`, { method: "POST", body: form }));
       if (!response.ok) throw new Error((await errorMessages(response)).join(" "));
       setPost(await response.json());
+      await refreshPublicPost(id);
     } catch (caught) {
       setError(caught instanceof Error && caught.message ? caught.message : "Could not upload the image.");
     } finally {
@@ -126,6 +129,7 @@ export function PostEditor({ id }: { id?: string }) {
             onConfirm={async () => {
               const response = await apiRequest(`/api/posts/${id}/images/${image.id}`, "DELETE", { confirm: true });
               if (!response.ok) throw new Error((await errorMessages(response)).join(" ") || "Could not remove the image.");
+              await refreshPublicPost(id);
               setPost(response.status === 204 ? { ...post, images: post.images.filter((item) => item.id !== image.id) } : await response.json());
             }} />
         </figure>)}</div>}

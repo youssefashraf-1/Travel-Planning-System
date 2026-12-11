@@ -55,6 +55,13 @@ export function Comments({ postId, initial }: { postId: string; initial: Comment
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // The page around this list is cached (ISR), so read the current comments.
+  useEffect(() => {
+    fetch(`/api/posts/${postId}/comments?page=${initial.page}`, { cache: "no-store" })
+      .then(async (response) => { if (response.ok) setList(await response.json()); })
+      .catch(() => undefined);
+  }, [postId, initial.page]);
+
   useEffect(() => {
     currentAccount().then(async (response) => setAccount(response.ok ? await response.json() : null)).catch(() => setAccount(null));
   }, []);

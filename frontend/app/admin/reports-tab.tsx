@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { contentLabel, dateTime, manage, query, type ContentType, type Page } from "../../lib/admin";
 import { ConfirmButton } from "../_components/confirm-button";
 import { Pager } from "../_components/pager";
+import { refreshPublicPost } from "../_actions/revalidate-post";
 
 type ReportStatus = "open" | "dismissed" | "content_hidden" | "content_deleted";
 interface Report { id: string; reporterId: string; targetType: ContentType; targetId: string; reason: string; status: ReportStatus; createdAt: string }
@@ -36,6 +37,7 @@ function ContentView({ type, id, changed, actions = true }: { type: ContentType;
   async function moderate(action: "hide" | "delete") {
     if (action === "hide") await manage(`/api/admin/content/${type}/${id}/hide`, "PATCH", { confirm: true });
     else await manage(`/api/admin/content/${type}/${id}`, "DELETE", { confirm: true });
+    if (type === "post") await refreshPublicPost(id);
     changed(action === "hide" ? `${contentLabel[type]} hidden. Only its author and administrators can see it now.` : `${contentLabel[type]} deleted.`);
     if (action === "hide") await load(); else setContent(null);
   }
@@ -70,6 +72,7 @@ function ReportItem({ report, resolved }: { report: Report; resolved: (text: str
   const [open, setOpen] = useState(false);
   async function resolve(action: "dismiss" | "hide" | "delete") {
     await manage(`/api/admin/reports/${report.id}/resolve`, "POST", { action, confirm: true });
+    if (action !== "dismiss" && report.targetType === "post") await refreshPublicPost(report.targetId);
     resolved(action === "dismiss" ? "Report dismissed; the content stays as it is." : action === "hide" ? "Content hidden and the report resolved." : "Content deleted and the report resolved.");
   }
   const noun = contentLabel[report.targetType].toLowerCase();
