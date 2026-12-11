@@ -35,7 +35,7 @@ const PASSWORD = 'TestPassword2026';
 const CITY = 'e2e-bonus-city';
 const ZONE = 'Africa/Cairo';
 
-describe('Bonus features (ACC-02, ACC-07, HTL-26, BLG-13, ITN-27, ITN-28, BON-01, BON-02, e2e)', () => {
+describe('Bonus features (ACC-07, HTL-26, BLG-13, ITN-27, ITN-28, BON-01, BON-02, e2e)', () => {
   let app: INestApplication<App>;
   let m: Record<string, Model<any>>;
   const mail: MailMessage[] = [];
@@ -282,9 +282,10 @@ describe('Bonus features (ACC-02, ACC-07, HTL-26, BLG-13, ITN-27, ITN-28, BON-01
     fetchSpy.mockRestore();
   });
 
-  describe('email verification (ACC-02)', () => {
-    it('emails a link after sign-up and blocks booking until it is used', async () => {
+  describe('no email verification', () => {
+    it('lets any address register, sign in and book at once, without email', async () => {
       const email = `newcomer@${TAG}`;
+      const before = mail.length;
       const registered = await call('post', '/auth/register')
         .send({
           name: 'Newcomer',
@@ -293,36 +294,20 @@ describe('Bonus features (ACC-02, ACC-07, HTL-26, BLG-13, ITN-27, ITN-28, BON-01
           acceptTermsAndPrivacy: true,
         })
         .expect(201);
-      expect(registered.body.emailVerified).toBe(false);
-      const message = lastMailTo(email);
-      expect(message.text).toContain('http://app.test/verify-email?token=');
-      expect(JSON.stringify(registered.body)).not.toContain(tokenIn(message));
+      expect(registered.body).not.toHaveProperty('emailVerified');
+      expect(mail.length).toBe(before);
 
       cookies.Newcomer = cookiesOf(await login(email));
-      const book = () =>
-        call('post', '/hotel-bookings', 'Newcomer').send({
+      await call('post', '/hotel-bookings', 'Newcomer')
+        .send({
           hotelId: hotelId.toString(),
           checkInDate: day(30),
           checkOutDate: day(31),
           rooms: [{ roomId: roomId.toString(), adults: 1 }],
-        });
-      const blocked = await book().expect(403);
-      expect(blocked.body.message).toMatch(/Verify your email/);
-
-      // A new link replaces the first one.
-      await call('post', '/auth/resend-verification', 'Newcomer').expect(204);
-      const first = tokenIn(message);
-      const second = tokenIn(lastMailTo(email));
-      expect(second).not.toBe(first);
-      await call('get', `/auth/verify-email?token=${first}`).expect(400);
-      await call('get', '/auth/verify-email?token=nonsense').expect(400);
-      await call('get', `/auth/verify-email?token=${second}`).expect(200);
-      await call('get', `/auth/verify-email?token=${second}`).expect(400);
-
-      const me = await call('get', '/auth/me', 'Newcomer').expect(200);
-      expect(me.body.emailVerified).toBe(true);
-      await book().expect(201);
-      await call('post', '/auth/resend-verification', 'Newcomer').expect(409);
+        })
+        .expect(201);
+      await call('get', '/auth/verify-email?token=anything').expect(404);
+      await call('post', '/auth/resend-verification', 'Newcomer').expect(404);
     });
   });
 

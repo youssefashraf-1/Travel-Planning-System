@@ -114,7 +114,7 @@ const privateRoutes = [
 const config = {
   async rewrites() {
     const origin = new URL(process.env.BACKEND_URL ?? "http://127.0.0.1:3000").origin;
-    const auth = ["register", "login", "me", "refresh", "logout", "change-password", "verify-email", "resend-verification", "forgot-password", "reset-password"].map((action) => ({
+    const auth = ["register", "login", "me", "refresh", "logout", "change-password", "forgot-password", "reset-password"].map((action) => ({
       source: `/api/auth/${action}`,
       destination: `${origin}/api/auth/${action}`,
     }));

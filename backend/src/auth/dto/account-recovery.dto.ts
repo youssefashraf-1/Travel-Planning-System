@@ -36,12 +36,3 @@ export class ResetPasswordDto {
   @IsValidPassword('newPassword')
   newPassword: string;
 }
-
-/** ACC-02: the token from the verification link. */
-export class VerifyEmailQueryDto {
-  @ApiProperty({ description: 'The token from the verification link.' })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(200)
-  token: string;
-}

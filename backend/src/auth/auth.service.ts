@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ConflictException,
   ForbiddenException,
   HttpException,
   HttpStatus,
@@ -72,31 +71,7 @@ export class AuthService {
       passwordHash,
       termsAndPrivacyAcceptedAt: new Date(),
     });
-    await this.sendVerification(user._id, user.name, user.email);
     return UserResponseDto.fromUser(user);
-  }
-
-  /** ACC-02: follows the emailed link. Each link works once, for 24 hours. */
-  async verifyEmail(token: string, now = new Date()): Promise<void> {
-    const userId = await this.accountTokens.consume(
-      token,
-      AccountTokenPurpose.EMAIL_VERIFICATION,
-      now,
-    );
-    if (!userId)
-      throw new BadRequestException(
-        'This verification link is invalid or has expired. Request a new one after logging in.',
-      );
-    await this.usersService.markEmailVerified(userId);
-  }
-
-  /** ACC-02: sends a new verification link; earlier links stop working. */
-  async resendVerification(userId: Types.ObjectId): Promise<void> {
-    const user = await this.usersService.findById(userId.toString());
-    if (!user) throw new UnauthorizedException(SESSION_EXPIRED_MESSAGE);
-    if (user.emailVerified !== false)
-      throw new ConflictException('This email address is already verified.');
-    await this.sendVerification(user._id, user.name, user.email);
   }
 
   /**
@@ -145,27 +120,6 @@ export class AuthService {
     const passwordHash = await this.passwordHasher.hash(dto.newPassword);
     await this.usersService.setPassword(userId, passwordHash, false);
     await this.sessionsService.revokeAllForUser(userId, now);
-  }
-
-  private async sendVerification(
-    userId: Types.ObjectId,
-    name: string,
-    email: string,
-  ): Promise<void> {
-    const token = await this.accountTokens.issue(
-      userId,
-      AccountTokenPurpose.EMAIL_VERIFICATION,
-      24 * 60,
-    );
-    await this.mail.send({
-      to: email,
-      subject: 'Verify your Travel Planning email address',
-      text:
-        `Hello ${name},\n\nWelcome! Confirm your email address to start booking ` +
-        `flights and hotels:\n\n` +
-        `${this.mail.frontendUrl()}/verify-email?token=${token}\n\n` +
-        `The link is valid for 24 hours.`,
-    });
   }
 
   /**
