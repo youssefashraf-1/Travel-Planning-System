@@ -24,26 +24,29 @@ const REFRESH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * Both cookies are HttpOnly (page scripts cannot read them, so they are
- * never in localStorage), Secure (HTTPS only; browsers also allow it on
- * http://localhost) and SameSite=Strict (not sent by other websites).
+ * never in localStorage), Secure (HTTPS only) and SameSite=Strict (not sent
+ * by other websites).
+ *
+ * `secure` is true by default. It is false only for plain-HTTP requests to
+ * this computer (localhost, 127.0.0.1, ::1): Chrome and Firefox accept
+ * Secure cookies there, but Safari drops them, so signing in would fail
+ * locally. Any real host, and any HTTPS request, always gets Secure.
  */
-const baseCookieOptions: CookieOptions = {
-  httpOnly: true,
-  secure: true,
-  sameSite: 'strict',
-};
+function baseCookieOptions(secure: boolean): CookieOptions {
+  return { httpOnly: true, secure, sameSite: 'strict' };
+}
 
-export function accessTokenCookieOptions(): CookieOptions {
+export function accessTokenCookieOptions(secure = true): CookieOptions {
   return {
-    ...baseCookieOptions,
+    ...baseCookieOptions(secure),
     path: '/api',
     maxAge: ACCESS_TOKEN_TTL_SECONDS * 1000,
   };
 }
 
-export function refreshTokenCookieOptions(): CookieOptions {
+export function refreshTokenCookieOptions(secure = true): CookieOptions {
   return {
-    ...baseCookieOptions,
+    ...baseCookieOptions(secure),
     path: '/api/auth',
     maxAge: REFRESH_COOKIE_MAX_AGE_MS,
   };

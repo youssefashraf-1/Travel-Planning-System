@@ -106,6 +106,7 @@ describe('Sessions, refresh and logout (ACC-06, ACC-19, e2e)', () => {
     it('sets a secure HttpOnly refresh cookie limited to /api/auth', async () => {
       const response = await request(app.getHttpServer())
         .post('/api/auth/login')
+        .set('X-Forwarded-Proto', 'https')
         .send({ email: EMAIL, password: PASSWORD })
         .expect(200);
 

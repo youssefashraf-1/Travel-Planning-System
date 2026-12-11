@@ -81,7 +81,9 @@ describe('POST /api/auth/login (ACC-04, ACC-05, e2e)', () => {
   });
 
   it('logs in and sets the JWT only in a secure HttpOnly cookie', async () => {
-    const response = await login(EMAIL, PASSWORD).expect(200);
+    const response = await login(EMAIL, PASSWORD)
+      .set('X-Forwarded-Proto', 'https')
+      .expect(200);
 
     expect(response.body).toMatchObject({
       email: EMAIL,
@@ -98,6 +100,32 @@ describe('POST /api/auth/login (ACC-04, ACC-05, e2e)', () => {
     expect(cookie).toMatch(/SameSite=Strict/);
     expect(cookie).toMatch(/Path=\/api/);
     expect(cookie).toMatch(/Max-Age=900/);
+  });
+
+  it('marks the cookie Secure on HTTPS and on any real host', async () => {
+    for (const headers of [
+      { 'X-Forwarded-Proto': 'https' },
+      { 'X-Forwarded-Host': 'atlas.example.com' },
+    ]) {
+      const response = await request(app.getHttpServer())
+        .post('/api/auth/login')
+        .set(headers)
+        .send({ email: EMAIL, password: PASSWORD })
+        .expect(200);
+      expect(accessCookie(response)).toMatch(/Secure/);
+    }
+  });
+
+  it('leaves out Secure only for plain HTTP on localhost (Safari)', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .set('X-Forwarded-Host', 'localhost:3001')
+      .send({ email: EMAIL, password: PASSWORD })
+      .expect(200);
+    const cookie = accessCookie(response);
+    expect(cookie).not.toMatch(/Secure/);
+    expect(cookie).toMatch(/HttpOnly/);
+    expect(cookie).toMatch(/SameSite=Strict/);
   });
 
   it('accepts the email in any letter case', async () => {
