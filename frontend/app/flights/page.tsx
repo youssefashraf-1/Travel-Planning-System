@@ -73,10 +73,10 @@ export default async function FlightsPage({ searchParams }: { searchParams: Prom
   return <>
     <h1>{result?.outbound ? `${values.from} → ${values.to}` : "Flights"}</h1>
     <p className="muted">Search dates and flight times are local to each airport.</p>
-    <SearchForm key={JSON.stringify(values)} airports={airports ?? []} values={values} />
+    <SearchForm key={`form:${JSON.stringify(values)}`} airports={airports ?? []} values={values} />
     {!airports && <p className="notice" role="alert">The airport directory is unavailable. Try again in a moment.</p>}
     {airports && !result && <p className="notice">Choose two airports and a departure date to see flights.</p>}
     {result?.error && <p className="notice" role="alert">{result.error}</p>}
-    {result?.outbound && <FlightResults key={JSON.stringify(values)} outbound={result.outbound} inbound={result.inbound} searchQuery={query} selectedOutbound={selected[0]} selectedReturn={selected[1]} />}
+    {result?.outbound && <FlightResults key={`results:${JSON.stringify(values)}`} outbound={result.outbound} inbound={result.inbound} searchQuery={query} selectedOutbound={selected[0]} selectedReturn={selected[1]} />}
   </>;
 }
