@@ -110,7 +110,10 @@ export class ExchangeRatesService {
 
   private async fetch(now: Date) {
     const supported = await this.supported();
-    const url = new URL(FXRATES_URL);
+    // FXF: FXRATES_API_URL can point elsewhere to demonstrate an API failure.
+    const url = new URL(
+      this.config.get<string>('FXRATES_API_URL')?.trim() || FXRATES_URL,
+    );
     url.searchParams.set('base', PLATFORM_CURRENCY);
     url.searchParams.set('currencies', supported.join(','));
     const key = this.config.get<string>('FXRATES_API_KEY')?.trim();

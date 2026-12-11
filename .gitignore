@@ -9,3 +9,7 @@ node_modules/
 
 # Uploaded images (GEN-08) stay on the server
 backend/uploads/
+
+# Evaluation: private account sheet and the generated >5 MB test image
+backend/evaluation/accounts.local.md
+backend/evaluation/files/big.jpg

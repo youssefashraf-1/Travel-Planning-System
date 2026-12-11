@@ -92,6 +92,7 @@ All settings live in `backend/.env`, which Git ignores. `backend/.env.example` l
 | `STRIPE_SECRET_KEY`                                             | for payments     | Stripe **test** secret key (`sk_test_…`) from <https://dashboard.stripe.com/test/apikeys>. Never use a live key.                                                                                                                |
 | `STRIPE_WEBHOOK_SECRET`                                         | optional         | `whsec_…` for `POST /api/payments/webhook`. Locally, `stripe listen --forward-to localhost:3000/api/payments/webhook` prints one. Without it, payments are still verified by asking Stripe (`GET /api/payments/:id`).           |
 | `FXRATES_API_KEY`                                               | optional         | FXRatesAPI works without a key. Rates are fetched through the backend at most once a day and cached.                                                                                                                            |
+| `FXRATES_API_URL`                                               | optional         | Overrides the FXRatesAPI address. Only for showing the fallback to cached rates during the evaluation (FXF): set an invalid URL, then remove it. |
 | `UPLOADS_DIR`                                                   | optional         | Where uploaded images are stored (default `backend/uploads`, ignored by Git). They are served at `/uploads/...`.                                                                                                                |
 | `MONGODB_TEST_URI`                                              | for e2e tests    | A **disposable local** database whose name contains `test`. The tests refuse to run otherwise.                                                                                                                                  |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | optional         | Sends password-reset emails (bonus ACC-07). Use a test inbox such as [Ethereal](https://ethereal.email) in development. Without `SMTP_HOST`, emails and their links are printed in the server console. |
@@ -110,6 +111,19 @@ npm run seed:demo        # optional: 2 airlines, 30 flights (2–6 weeks ahead) 
 
 - **`seed:reference`** loads the official reference datasets with their original identifiers, which the final evaluation uses.
 - **`seed:demo`** creates no user accounts. Create airline and hotel moderators as the admin (website **Admin → Accounts**, or Swagger). Re-run it before a demo so flights stay in the future.
+
+### Final evaluation data
+
+The Seed List from the evaluation student pack has its own scripts. They create every account, flight, hotel, booking (paid with real Stripe test payments), itinerary, post and report through the API, with dates relative to the evaluation date D:
+
+```bash
+npm run seed:evaluation -- --date 2026-12-20   # seed every Seed List row for D (about a minute)
+npm run evaluation:reapply                     # right before the slot: U4 lock, F5 hold, U2 inactive session
+npm run evaluation:check                       # the "Ready?" column: every Seed ID with ✓ or ✗
+npm run evaluation:reset                       # afterwards: remove the evaluation data (add -- --date D to seed again)
+```
+
+The accounts and passwords for the evaluator are written to `backend/evaluation/accounts.local.md`, which Git ignores. See [backend/evaluation/README.md](backend/evaluation/README.md) for what each row contains, the Luxor note and the checklist for the day.
 
 ## Running and using Swagger
 
