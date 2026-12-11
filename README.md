@@ -288,7 +288,7 @@ The tests cover invalid input, 401, 403 by role and provider, ownership (404), c
 
 - **Secrets:** `.env` is ignored by Git and has never been committed. The full Git history was scanned for keys and connection strings before this release.
 - **Passwords:** stored only as salted scrypt hashes. Accounts lock for 15 minutes after 5 failed logins.
-- **Sessions:** tokens live only in HttpOnly, Secure, SameSite cookies. A session ends after 30 minutes without activity, and logout revokes it.
+- **Sessions:** tokens live only in HttpOnly, Secure, SameSite cookies (Secure is left out only for plain HTTP on localhost, so Safari can sign in during local development). A session ends after 30 minutes without activity, and logout revokes it.
 - **Validation:** every rule is enforced on the server (GEN-13). Unknown fields are rejected.
 - **Payments:** card details never reach the backend. Only the Stripe PaymentIntent id, amount, currency and status are stored. Webhooks are signature-checked.
 - **Uploads:** checked by file content, size-limited, and served with `X-Content-Type-Options: nosniff`.

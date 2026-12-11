@@ -911,3 +911,18 @@ the unit and end-to-end tests and the documentation, ran all tests on a
 disposable local database, and registered and signed in with a made-up
 address in the browser. The student reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-11
+Student: Youssef Ashraf
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ACC-04, ACC-19 (sessions)
+Prompt summary:
+Asked why Safari showed "Your session has expired" right after signing in.
+How the output was used:
+Claude found that Safari drops Secure cookies on http://localhost, so the
+login cookies were never stored. It changed the backend to leave out the
+Secure flag only for plain HTTP to localhost (HTTPS and real hosts keep it),
+added end-to-end tests for both cases, and confirmed the cookies through the
+website proxy. The student reviewed the results.
+================================================
