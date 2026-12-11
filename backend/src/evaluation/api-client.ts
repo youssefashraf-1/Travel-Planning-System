@@ -27,6 +27,7 @@ type Json = Record<string, unknown>;
  */
 export class ApiClient {
   private readonly cookies = new Map<string, string>();
+  private credentials?: { email: string; password: string };
 
   constructor(
     private readonly baseUrl: string,
@@ -71,7 +72,9 @@ export class ApiClient {
 
   async login(email: string, password: string): Promise<Json> {
     this.cookies.clear();
-    return this.post('/auth/login', { email, password });
+    const user = await this.post('/auth/login', { email, password });
+    this.credentials = { email, password };
+    return user;
   }
 
   /** Sends a request and returns the HTTP status instead of throwing. */
@@ -85,7 +88,32 @@ export class ApiClient {
     }
   }
 
+  /**
+   * On a slow database a seed can outlive the 15-minute access token or the
+   * 30-minute idle limit: sign in again once and repeat the request.
+   */
   private async send<T>(
+    method: string,
+    path: string,
+    body?: unknown,
+  ): Promise<T> {
+    try {
+      return await this.sendOnce<T>(method, path, body);
+    } catch (error) {
+      if (
+        !(error instanceof ApiError) ||
+        error.status !== 401 ||
+        !this.credentials ||
+        path.startsWith('/auth/')
+      )
+        throw error;
+      const { email, password } = this.credentials;
+      await this.login(email, password);
+      return this.sendOnce<T>(method, path, body);
+    }
+  }
+
+  private async sendOnce<T>(
     method: string,
     path: string,
     body?: unknown,
