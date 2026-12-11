@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { accountPath, authRequest, currentAccount, errorMessages, profileRequest, type Account } from "../../../lib/auth";
 import { actionPath, loginPath } from "../../../lib/intent";
 import { AccountSettings, PasswordForm, type Profile } from "./account-settings";
-import { VerifyNotice } from "./verify-notice";
 
 export function AccountHome({ path, title, returnTo }: { path: string; title: string; returnTo?: string }) {
   const router = useRouter();
@@ -82,7 +81,6 @@ export function AccountHome({ path, title, returnTo }: { path: string; title: st
       {message && <p className="notice" role="alert">{message}</p>}
       <button type="button" onClick={logout} disabled={leaving}>{leaving ? "Signing out…" : "Log out"}</button>
       {!account.mustChangePassword && <>
-        {account.role === "traveler" && account.emailVerified === false && <VerifyNotice />}
         {account.role === "traveler" && <p><Link href={actionPath("write-post")}>Write a post</Link> · <Link href="/favourites">My favourites</Link></p>}
         {account.role === "airline_moderator" && <p><Link className="booking-link" href="/manage/airline">Open airline dashboard</Link></p>}
         {account.role === "hotel_moderator" && <p><Link className="booking-link" href="/manage/hotel">Open hotel dashboard</Link></p>}

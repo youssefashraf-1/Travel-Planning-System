@@ -39,9 +39,7 @@ POST,/api/auth/logout,204
 GET,/api/auth/me,401
 POST,/api/auth/refresh,401
 POST,/api/auth/register,400
-POST,/api/auth/resend-verification,401
 POST,/api/auth/reset-password,400
-GET,/api/auth/verify-email,400
 GET,/api/authors/{id},404
 POST,/api/bookings/{type}/{id}/accept-policies,401
 GET,/api/bookings/{type}/{id}/policies,401

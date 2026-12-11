@@ -3,13 +3,11 @@ import { Schema as MongooseSchema, Types } from 'mongoose';
 import { User } from '../../users/schemas/user.schema';
 
 export enum AccountTokenPurpose {
-  EMAIL_VERIFICATION = 'email_verification',
   PASSWORD_RESET = 'password_reset',
 }
 
 /**
- * A one-time link token for email verification (ACC-02) or password reset
- * (ACC-07). Only a SHA-256 digest is stored, never the token itself.
+ * A one-time link token for password reset (ACC-07). Only a SHA-256 digest is stored, never the token itself.
  */
 @Schema({ timestamps: { createdAt: true, updatedAt: false } })
 export class AccountToken {

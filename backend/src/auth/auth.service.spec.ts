@@ -103,23 +103,11 @@ describe('AuthService', () => {
         role: UserRole.TRAVELER,
         status: UserStatus.ACTIVE,
         mustChangePassword: false,
-        emailVerified: true,
         createdAt: now,
       });
-      // ACC-02: a verification link is emailed after registration.
-      expect(accountTokens.issue).toHaveBeenCalledWith(
-        id,
-        'email_verification',
-        24 * 60,
-      );
-      expect(mail.send).toHaveBeenCalledWith(
-        expect.objectContaining({
-          to: 'mona.hassan@example.com',
-          text: expect.stringContaining(
-            'http://app.test/verify-email?token=token-1',
-          ),
-        }),
-      );
+      // No verification email: any address can register and book at once.
+      expect(accountTokens.issue).not.toHaveBeenCalled();
+      expect(mail.send).not.toHaveBeenCalled();
     });
   });
 

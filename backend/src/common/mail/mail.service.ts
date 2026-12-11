@@ -9,7 +9,7 @@ export interface MailMessage {
 }
 
 /**
- * Sends account emails (ACC-02, ACC-07) through SMTP (GEN-01-B). Set
+ * Sends account emails (password reset, ACC-07) through SMTP (GEN-01-B). Set
  * SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM in backend/.env;
  * a test inbox such as Ethereal or Mailtrap works for development. Without
  * SMTP_HOST, emails are written to the server console instead, so links

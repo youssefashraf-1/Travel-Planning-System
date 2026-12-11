@@ -10,7 +10,7 @@ import {
 const digest = (token: string) =>
   createHash('sha256').update(token).digest('hex');
 
-/** One-time tokens for emailed links (ACC-02, ACC-07). */
+/** One-time tokens for emailed password-reset links (ACC-07). */
 @Injectable()
 export class AccountTokensService {
   constructor(

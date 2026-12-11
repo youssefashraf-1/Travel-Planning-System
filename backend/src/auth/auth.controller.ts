@@ -6,7 +6,6 @@ import {
   Patch,
   HttpStatus,
   Post,
-  Query,
   Req,
   Res,
   UnauthorizedException,
@@ -40,7 +39,6 @@ import { CurrentUser } from './decorators/current-user.decorator';
 import {
   ForgotPasswordDto,
   ResetPasswordDto,
-  VerifyEmailQueryDto,
 } from './dto/account-recovery.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
@@ -212,37 +210,6 @@ export class AuthController {
       dto,
     );
   }
-  @Get('verify-email')
-  @ApiOperation({
-    summary: 'Verify my email address (ACC-02, optional)',
-    description:
-      'Opened from the emailed link. Each link works once and expires ' +
-      'after 24 hours. Travelers can book once verified.',
-  })
-  @ApiOkResponse({ description: '{ verified: true }' })
-  @ApiBadRequestResponse({ description: 'Invalid, used or expired link.' })
-  async verifyEmail(
-    @Query() query: VerifyEmailQueryDto,
-  ): Promise<{ verified: true }> {
-    await this.authService.verifyEmail(query.token);
-    return { verified: true };
-  }
-
-  @Post('resend-verification')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(JwtAuthGuard)
-  @ApiCookieAuth()
-  @ApiOperation({
-    summary: 'Email me a new verification link (ACC-02, optional)',
-    description: 'Earlier links stop working.',
-  })
-  @ApiNoContentResponse({ description: 'Sent.' })
-  @ApiConflictResponse({ description: 'Already verified.' })
-  @ApiUnauthorizedResponse({ description: 'Not logged in.' })
-  async resendVerification(@CurrentUser() user: UserDocument): Promise<void> {
-    await this.authService.resendVerification(user._id);
-  }
-
   @Post('forgot-password')
   @HttpCode(HttpStatus.ACCEPTED)
   @ApiOperation({
