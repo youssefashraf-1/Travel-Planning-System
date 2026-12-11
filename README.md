@@ -94,8 +94,8 @@ All settings live in `backend/.env`, which Git ignores. `backend/.env.example` l
 | `FXRATES_API_KEY`                                               | optional         | FXRatesAPI works without a key. Rates are fetched through the backend at most once a day and cached.                                                                                                                            |
 | `UPLOADS_DIR`                                                   | optional         | Where uploaded images are stored (default `backend/uploads`, ignored by Git). They are served at `/uploads/...`.                                                                                                                |
 | `MONGODB_TEST_URI`                                              | for e2e tests    | A **disposable local** database whose name contains `test`. The tests refuse to run otherwise.                                                                                                                                  |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | optional         | Sends verification and password-reset emails (bonus ACC-02, ACC-07). Use a test inbox such as [Ethereal](https://ethereal.email) in development. Without `SMTP_HOST`, emails and their links are printed in the server console. |
-| `FRONTEND_URL`                                                  | optional         | The website address used in emailed links (`/verify-email`, `/reset-password`). Defaults to `http://localhost:3001`. (`API_PUBLIC_URL` is no longer used for links.)                                                            |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | optional         | Sends password-reset emails (bonus ACC-07). Use a test inbox such as [Ethereal](https://ethereal.email) in development. Without `SMTP_HOST`, emails and their links are printed in the server console. |
+| `FRONTEND_URL`                                                  | optional         | The website address used in emailed links (`/reset-password`). Defaults to `http://localhost:3001`. (`API_PUBLIC_URL` is no longer used for links.)                                                            |
 | `OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`                         | optional         | NestJS Observe monitoring.                                                                                                                                                                                                      |
 
 ## Seeding the database
@@ -172,7 +172,7 @@ For a production build: `npm run build && npm run start` (also port 3001). Open 
 
 1. **Guest:** search flights CAI → DXB on a demo date and hotels in Cairo; open a hotel, a shared trip under **Explore trips** and a post under **Community**.
 2. **Admin:** sign in, open **Admin → Accounts** and create a hotel moderator for _Nile View Hotel_ and an airline moderator for _Nile Air_.
-3. **Traveler:** register and sign in (with SMTP off, the verification link is printed in the NestJS console).
+3. **Traveler:** register with any email address, even a made-up one such as `demo@example.com`, and sign in. No email verification is needed.
    1. Book a flight: choose passengers and bags, review, hold the seats (10 minutes), accept the policies and pay with `4242 4242 4242 4242`. The booking page shows the reference, the e-ticket, seat selection and the flight-change panel.
    2. Cancel it from the booking page and watch the refund status; check **Notifications**.
    3. Book a hotel stay the same way; after a completed stay, write a review.
@@ -224,7 +224,9 @@ All paths start with `/api`. Swagger groups them by tag, with request and respon
 | Blog                         | `POST/GET /posts`, `GET /posts/search\|mine`, `GET/PATCH/DELETE /posts/:id`, `/posts/:id/images`, `/posts/:id/comments`, `PATCH/DELETE /comments/:id`, `POST/DELETE /posts/:id/like`, `GET /tags/:tag/posts`, `GET /authors/:id`                                                                                        | BLG-01–BLG-12                  |
 | Moderation and notifications | `POST /reports`; `GET /admin/reports`, `PATCH /admin/reports/:id`; `PATCH /admin/content/:type/:id/hide`, `DELETE /admin/content/:type/:id`; `GET /notifications`, `/notifications/unread-count`, `PATCH /notifications/:id/read\|read-all`                                                                             | GEN-01, GEN-07–GEN-10          |
 
-**Bonus features:** email verification, password reset, hotel replies to reviews, itineraries on blog posts, bookings linked to itinerary days, itinerary PDF export, admin analytics, favourites, changing a booked flight (paying or refunding the fare difference) and seat selection. They are listed in [bonus features](docs/requirements/bonus-features.md), and their Swagger summaries end with "(optional)". Once email verification is on, travelers who sign up must verify their email before booking.
+**Bonus features:** password reset, hotel replies to reviews, itineraries on blog posts, bookings linked to itinerary days, itinerary PDF export, admin analytics, favourites, changing a booked flight (paying or refunding the fare difference) and seat selection. They are listed in [bonus features](docs/requirements/bonus-features.md), and their Swagger summaries end with "(optional)".
+
+**No email verification:** registration does not send a verification email, and new travelers can sign in and book immediately with any email address. Email verification (ACC-02) is an optional bonus in the workbook, so it was removed to keep demos simple.
 
 The blog was first built under `/api/blog/...`. Those addresses still work, but the paths above are the documented ones.
 

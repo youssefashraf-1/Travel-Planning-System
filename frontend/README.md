@@ -78,7 +78,7 @@ Administrators open `/admin` from their account home. The tabs are: **Accounts**
 
 ## Optional features (Phase 25)
 
-- **Email verification and password reset:** `/verify-email` and `/reset-password` open the emailed links; `/forgot-password` asks for a link. Without SMTP the links are printed in the NestJS console. Unverified travelers see a notice with **Send a new link** on their account page.
+- **Password reset:** `/reset-password` opens the emailed link; `/forgot-password` asks for a link. Without SMTP the link is printed in the NestJS console. Registration needs no email verification: any address can sign in and book at once.
 - **Flight bookings:** the booking page lets travelers choose seats per passenger and flight, and change a flight to another date on the same route and cabin (refund for a cheaper flight, card payment within 10 minutes for a dearer one).
 - **Trips:** link confirmed bookings to a day (they count in the budget) and **Download PDF**.
 - **Posts:** attach one of your public trips from the post editor.

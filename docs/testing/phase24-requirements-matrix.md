@@ -127,7 +127,7 @@ Columns: **Role** is who the backend guards let call it (Guest needs no sign-in;
 
 | ID | Role | Expected | Pages | Automated | Browser evidence | Status |
 |---|---|---|---|---|---|---|
-| ACC-02 | Guest, Signed-in user | Verify my email address; Email me a new verification link | — | api-boundaries.e2e-spec.ts, auth.service.spec.ts, bonus-features.e2e-spec.ts | — | Pass |
+| ACC-02 (optional) | — | Removed: no email verification; any address can register, sign in and book | — | auth.service.spec.ts, bonus-features.e2e-spec.ts (no email sent, booking allowed) | — | Not implemented (optional) |
 | ACC-07 | Guest | Email me a password reset link; Set a new password from a reset link | — | api-boundaries.e2e-spec.ts, bonus-features.e2e-spec.ts | — | Pass |
 | BLG-13 | Signed-in user | Attach an itinerary to my post | — | bonus-features.e2e-spec.ts | — | Pass |
 | BON-01 | Admin | Bookings and revenue per provider | — | bonus-features.e2e-spec.ts | — | Pass |

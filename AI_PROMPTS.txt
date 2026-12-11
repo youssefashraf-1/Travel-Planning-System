@@ -894,3 +894,20 @@ comments refresh in the browser, removed a README link to a private file,
 and fixed a lint warning. The change was tested in the browser against a
 disposable local database. The student reviewed the results.
 ================================================
+
+================================================
+Date: 2026-12-11
+Student: Youssef Ashraf
+Tool: Claude Code (Claude Opus 5.5)
+Related requirements: ACC-01, ACC-02 (optional, removed)
+Prompt summary:
+Make sign-in and booking work without email verification so the team can
+register and sign in with made-up email addresses.
+How the output was used:
+Claude removed the optional email verification: registration sends no
+email, the booking checks and the verify/resend endpoints are gone, and the
+verify page and account notice were removed from the website. It updated
+the unit and end-to-end tests and the documentation, ran all tests on a
+disposable local database, and registered and signed in with a made-up
+address in the browser. The student reviewed the results.
+================================================
